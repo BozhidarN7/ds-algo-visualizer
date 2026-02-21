@@ -1,0 +1,63 @@
+﻿**AI for Developers – January 2026\
+Individual Project Assignment**
+==================================
+
+# Project Update Log
+
+- 2026-02-21: Standardized TypeScript path aliases across workspaces (root references + workspace-specific `paths`). Refactored imports to `@web/*` and `@algorithms/*` for consistent resolution. Typecheck verified locally (pnpm check-types).
+- 2026-02-21: Implemented Post-MVP Phase 1 UI redesign foundation in `apps/web`: initialized shadcn/ui (New York style) with CSS-variable theming, introduced design tokens (surface/surface-2/text/muted/border/primary/destructive + success/warning), refactored app shell navigation (desktop + mobile sheet), migrated key surfaces (landing + hubs + visualizer panels) to shadcn primitives (Card/Button/Tabs/Slider/etc.), and added UX hygiene (Sonner toasts + destructive reset confirmation dialog). Typecheck verified locally (pnpm check-types).
+
+# **Overview**
+
+You will create a Google Drive Document describing a small software project that you built using GitHub Copilot, Claude Code, Augment Code, Cursor, or a combination of these tools.
+
+# **Choose Your Own Project Topic**
+
+Select any small software system (script, automation, API, mini-app, CLI tool, etc.).\
+Describe the idea and the system requirements in **up to 1 page**.
+
+# **System Architecture – Modules**
+
+Use AI to break the system down into several **technological modules** (e.g., authentication, data processing, UI, database layer, automation step, testing layer, etc.).
+
+For each module, you will describe your approach and how AI assisted you.
+
+# **Development Process per Module**
+
+For every module, include:
+
+- **Approach & reasoning** – how you planned the solution
+- **Step-by-step workflow** – what you asked the tool to generate or modify
+- **Testing strategy** – how you validated correctness
+- **AI tool choice** – which tool you used (Copilot, Claude Code, Augment, Cursor, etc.) and why
+- Key prompts or interactions (2–3 examples are enough)
+
+Keep the description for each module **up to half a page**.
+
+# **Challenges & Tool Comparison**
+
+A section where you explain:
+
+- The **biggest challenges** you encountered
+- Which tool helped you the most and **why**
+- What you would improve if you continued working on the project
+
+# **Working System Evidence**
+
+Include at least two screenshots of the functioning system.
+
+This can be the terminal, UI, logs, Postman result, or anything that proves the implementation works.
+
+# **Repository**
+
+Provide a link to your **GitHub repository** containing the source code.
+
+# **Submission Format**
+
+Link to Google Drive Document (make sure it is shared – anyone with the link can view)
+
+Total size: typically 3-6 pages
+
+![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.003.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.004.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.005.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.006.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.007.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.008.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.009.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.010.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.011.png)
+
+![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.001.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.002.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.012.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.013.png)![](Aspose.Words.86e0e42b-7739-4e4c-86c3-a6391b693d19.014.png)
