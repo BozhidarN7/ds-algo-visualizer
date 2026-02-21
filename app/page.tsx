@@ -1,65 +1,297 @@
-import Image from "next/image";
+import Link from 'next/link';
+
+import { Button } from '@/components/ui/button';
+import { Card } from '@/components/ui/card';
+import {
+  Accordion,
+  AccordionContent,
+  AccordionItem,
+  AccordionTrigger,
+} from '@/components/ui/accordion';
+import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+
+const featureItems = [
+  {
+    title: 'Graph Explorer',
+    description:
+      'Build weighted or unweighted graphs and watch traversals, shortest paths, and flows step-by-step.',
+  },
+  {
+    title: 'Tree Builder',
+    description:
+      'Create binary and n-ary trees interactively with node-level editing and structural hints.',
+  },
+  {
+    title: 'Algorithm Playback',
+    description:
+      'Control speed, pause, and rewind to understand every decision made by the algorithm.',
+  },
+  {
+    title: 'Code-to-Visual',
+    description:
+      'Map pseudocode and complexity notes directly to animated states and data structure changes.',
+  },
+  {
+    title: 'Dark & Light',
+    description: 'Comfortable themes with high contrast and clarity for long study sessions.',
+  },
+  {
+    title: 'Progress Insights',
+    description: 'Track mastered topics and revisit visual lessons when you need a refresher.',
+  },
+];
+
+const testimonials = [
+  {
+    quote:
+      'The graph visualizer finally made Dijkstra feel intuitive. I could see every relaxation step.',
+    name: 'Elena Petrov',
+    role: 'CS Student',
+  },
+  {
+    quote:
+      'My students engage more when they can manipulate the tree instead of staring at code blocks.',
+    name: 'Marco Silva',
+    role: 'Instructor',
+  },
+  {
+    quote: 'The playback controls are perfect for interview prep. I pause and explain each move.',
+    name: 'Priya Rao',
+    role: 'Software Engineer',
+  },
+];
+
+const faqItems = [
+  {
+    value: 'faq-1',
+    question: 'Is this free to use?',
+    answer: 'Yes, core visualizations are free. Premium packs may arrive later for advanced paths.',
+  },
+  {
+    value: 'faq-2',
+    question: 'Which data structures are supported?',
+    answer:
+      'Graphs, trees, heaps, stacks, queues, and sorting algorithms are included in the initial roadmap.',
+  },
+  {
+    value: 'faq-3',
+    question: 'Can I follow along with my own code?',
+    answer:
+      'Yes. The platform will offer code-to-visual mapping so you can compare your logic with animations.',
+  },
+  {
+    value: 'faq-4',
+    question: 'Does it work on mobile?',
+    answer:
+      'Absolutely. The experience is fully responsive, with touch-friendly controls and layouts.',
+  },
+];
 
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div className="bg-background text-foreground">
+      <div className="relative overflow-hidden border-b border-border/60">
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.24),_transparent_55%)] dark:bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.15),_transparent_55%)]" />
+        <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
+          <div className="flex items-center gap-2 text-lg font-semibold">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground text-background">
+              AV
+            </span>
+            AlgoViz
+          </div>
+          <nav className="hidden items-center gap-6 text-sm text-muted-foreground md:flex">
+            <Link className="hover:text-foreground" href="#features">
+              Features
+            </Link>
+            <Link className="hover:text-foreground" href="#preview">
+              Preview
+            </Link>
+            <Link className="hover:text-foreground" href="#faq">
+              FAQ
+            </Link>
+          </nav>
+          <Button asChild>
+            <Link href="#cta">Start Learning</Link>
+          </Button>
+        </header>
+        <main className="relative mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 pb-24 pt-10">
+          <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
+            <div className="flex flex-col gap-6">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border/70 bg-background/80 px-4 py-2 text-xs font-medium text-muted-foreground">
+                Interactive visual learning for algorithms & data structures
+              </div>
+              <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
+                Data Structures & Algorithms, Visualized.
+              </h1>
+              <p className="text-lg text-muted-foreground sm:text-xl">
+                Explore graphs, trees, and sorting step-by-step with interactive visuals, code
+                mappings, and intuitive playback controls built for modern learners.
+              </p>
+              <div className="flex flex-col gap-3 sm:flex-row">
+                <Button size="lg" asChild>
+                  <Link href="#cta">Start Learning</Link>
+                </Button>
+                <Button size="lg" variant="outline" asChild>
+                  <Link href="#preview">Explore Demos</Link>
+                </Button>
+              </div>
+              <div className="flex flex-wrap gap-4 text-xs text-muted-foreground">
+                <span>Realtime playback</span>
+                <span>•</span>
+                <span>Custom inputs</span>
+                <span>•</span>
+                <span>Dark mode ready</span>
+              </div>
+            </div>
+            <Card className="relative overflow-hidden border-border/70 bg-background/80 p-6 shadow-xl">
+              <div className="flex items-center justify-between text-xs text-muted-foreground">
+                <span>Graph Playground</span>
+                <span className="rounded-full border border-border/60 px-2 py-0.5">Live</span>
+              </div>
+              <div className="mt-6 grid gap-4">
+                <div className="grid grid-cols-3 gap-4">
+                  <div className="h-16 rounded-2xl bg-muted" />
+                  <div className="h-16 rounded-2xl bg-muted" />
+                  <div className="h-16 rounded-2xl bg-muted" />
+                </div>
+                <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-muted/50 px-4 py-3">
+                  <span className="text-xs text-muted-foreground">Traversal Steps</span>
+                  <span className="text-sm font-medium">12 / 34</span>
+                </div>
+                <div className="grid grid-cols-2 gap-4">
+                  <div className="h-24 rounded-2xl border border-border/60 bg-background" />
+                  <div className="h-24 rounded-2xl border border-border/60 bg-background" />
+                </div>
+              </div>
+            </Card>
+          </section>
+
+          <section id="features" className="flex flex-col gap-10">
+            <div className="flex flex-col gap-3">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                Features
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Built for clarity, speed, and curiosity.
+              </h2>
+              <p className="max-w-2xl text-muted-foreground">
+                Every visualization is designed to reveal the why behind each algorithmic step, not
+                just the final output.
+              </p>
+            </div>
+            <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
+              {featureItems.map((item) => (
+                <Card key={item.title} className="border-border/70 p-6 shadow-sm">
+                  <div className="flex flex-col gap-3">
+                    <h3 className="text-lg font-semibold">{item.title}</h3>
+                    <p className="text-sm text-muted-foreground">{item.description}</p>
+                  </div>
+                </Card>
+              ))}
+            </div>
+          </section>
+
+          <section
+            id="preview"
+            className="grid items-center gap-10 rounded-3xl border border-border/70 bg-muted/30 px-6 py-10 md:px-10 lg:grid-cols-[0.9fr_1.1fr]"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            <div className="flex flex-col gap-4">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                Interactive preview
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Learn by doing, not by guessing.
+              </h2>
+              <p className="text-muted-foreground">
+                Switch between visualizers and see how each structure behaves under different
+                operations and algorithms.
+              </p>
+              <Button variant="secondary" className="w-fit" asChild>
+                <Link href="#cta">Try the Playground</Link>
+              </Button>
+            </div>
+            <Tabs defaultValue="graphs" className="w-full">
+              <TabsList className="grid w-full grid-cols-3">
+                <TabsTrigger value="graphs">Graphs</TabsTrigger>
+                <TabsTrigger value="trees">Trees</TabsTrigger>
+                <TabsTrigger value="sorting">Sorting</TabsTrigger>
+              </TabsList>
+              <TabsContent value="graphs">
+                <Card className="mt-4 border-border/70 p-6">
+                  <div className="h-48 rounded-2xl border border-dashed border-border/70 bg-background" />
+                </Card>
+              </TabsContent>
+              <TabsContent value="trees">
+                <Card className="mt-4 border-border/70 p-6">
+                  <div className="h-48 rounded-2xl border border-dashed border-border/70 bg-background" />
+                </Card>
+              </TabsContent>
+              <TabsContent value="sorting">
+                <Card className="mt-4 border-border/70 p-6">
+                  <div className="h-48 rounded-2xl border border-dashed border-border/70 bg-background" />
+                </Card>
+              </TabsContent>
+            </Tabs>
+          </section>
+
+          <section className="grid gap-6 md:grid-cols-3">
+            {testimonials.map((item) => (
+              <Card key={item.name} className="border-border/70 p-6">
+                <div className="flex h-full flex-col gap-4">
+                  <p className="text-sm text-muted-foreground">“{item.quote}”</p>
+                  <div>
+                    <p className="text-sm font-semibold">{item.name}</p>
+                    <p className="text-xs text-muted-foreground">{item.role}</p>
+                  </div>
+                </div>
+              </Card>
+            ))}
+          </section>
+
+          <section id="faq" className="grid gap-8 lg:grid-cols-[1fr_1.2fr]">
+            <div className="flex flex-col gap-3">
+              <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
+                FAQ
+              </p>
+              <h2 className="text-3xl font-semibold tracking-tight sm:text-4xl">
+                Questions, answered.
+              </h2>
+              <p className="text-muted-foreground">
+                Everything you need to know about the visualizers and the learning experience.
+              </p>
+            </div>
+            <Accordion type="single" collapsible className="w-full">
+              {faqItems.map((item) => (
+                <AccordionItem key={item.value} value={item.value}>
+                  <AccordionTrigger>{item.question}</AccordionTrigger>
+                  <AccordionContent>{item.answer}</AccordionContent>
+                </AccordionItem>
+              ))}
+            </Accordion>
+          </section>
+
+          <section
+            id="cta"
+            className="flex flex-col items-center gap-6 rounded-3xl border border-border/70 bg-foreground px-6 py-12 text-background"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
+            <h2 className="text-center text-3xl font-semibold tracking-tight sm:text-4xl">
+              Ready to visualize your next breakthrough?
+            </h2>
+            <p className="max-w-2xl text-center text-sm text-background/80 sm:text-base">
+              Start exploring graphs, trees, and algorithms with interactive tools designed for
+              clarity, speed, and confidence.
+            </p>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <Button size="lg" variant="secondary" className="w-full sm:w-auto" asChild>
+                <Link href="#preview">Explore Live Demos</Link>
+              </Button>
+              <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
+                <Link href="#features">View Features</Link>
+              </Button>
+            </div>
+          </section>
+        </main>
+      </div>
     </div>
   );
 }

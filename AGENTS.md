@@ -14,6 +14,8 @@
 ## Documentation Tooling Requirement
 
 - Always use Context7 MCP when I need library/API documentation, code generation, setup, or configuration steps without me having to explicitly ask.
+- When finish implementing a plan from `/plans/` mark it as completed
+- Do not implement plans from `/plans/` marked as completed like that **Status:** Completed ✅
 
 ## Dependency Management
 
@@ -42,6 +44,18 @@
   - Use configured path aliases (e.g., @/...) when importing across features, layers, or packages.
   - Avoid deep relative paths (../../..). If traversal exceeds one level, prefer an alias.
   - Do not use aliases to reach private internals of another module/package—import via its public API.
+- Use loading skeletons when appropriate
+
+### Animations
+
+**Apply meaningful, non-intrusive animations that enhance clarity and feedback. Respect reduced-motion preferences.**
+
+- Use animation only to communicate state change, hierarchy, or interaction feedback (e.g., hover, focus, expand/collapse, loading, transitions).
+- Avoid decorative or continuous motion that does not convey information or aid orientation.
+- Keep motion subtle and brief (≈120–240 ms for micro-interactions, ≤300 ms for transitions).
+- Prefer opacity, transform, and color transitions; avoid layout-thrashing properties (top/left/width/height).
+- Ensure animations do not block interaction or delay content readability.
+- Always respect `p
 
 <!-- BEGIN:nextjs-agent-rules -->
 

@@ -4,6 +4,7 @@ Individual Project Assignment**
 
 # Project Update Log
 
+- 2026-02-21: Built a new landing page for the data structures & algorithms visualizer in [`app/page.tsx`](app/page.tsx) using shadcn/ui (Button/Card/Accordion/Tabs) and Tailwind. Added hero, feature grid, interactive preview, testimonials, FAQ, and CTA sections with responsive layout and light/dark theme support.
 - 2026-02-21: Standardized TypeScript path aliases across workspaces (root references + workspace-specific `paths`). Refactored imports to `@web/*` and `@algorithms/*` for consistent resolution. Typecheck verified locally (pnpm check-types).
 - 2026-02-21: Implemented Post-MVP Phase 1 UI redesign foundation in `apps/web`: initialized shadcn/ui (New York style) with CSS-variable theming, introduced design tokens (surface/surface-2/text/muted/border/primary/destructive + success/warning), refactored app shell navigation (desktop + mobile sheet), migrated key surfaces (landing + hubs + visualizer panels) to shadcn primitives (Card/Button/Tabs/Slider/etc.), and added UX hygiene (Sonner toasts + destructive reset confirmation dialog). Typecheck verified locally (pnpm check-types).
 
