@@ -81,7 +81,10 @@ export default function BstCodeEditor({
   const editorTheme = resolvedTheme === 'dark' ? 'vs-dark' : 'light';
 
   return (
-    <Card className="flex h-full w-full flex-col gap-4 border-border/70 p-6">
+    <Card
+      className="flex h-full w-full flex-col gap-4 border-border/70 p-6"
+      data-tour="visualizer-code-editor"
+    >
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col">
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">

@@ -37,7 +37,7 @@ export default function BstControls({
   isPlaybackDisabled = false,
 }: BstControlsProps) {
   return (
-    <Card className="flex flex-col gap-6 border-border/70 p-6">
+    <Card className="flex flex-col gap-6 border-border/70 p-6" data-tour="visualizer-controls">
       <div className="flex flex-col gap-2">
         <label className="text-sm font-semibold">Node value</label>
         <input
@@ -61,7 +61,7 @@ export default function BstControls({
         </Button>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3" data-tour="visualizer-traversal">
         <label className="text-sm font-semibold">Traversal</label>
         <select
           value={selectedTraversal}
@@ -79,7 +79,7 @@ export default function BstControls({
         </Button>
       </div>
 
-      <div className="flex flex-col gap-3">
+      <div className="flex flex-col gap-3" data-tour="visualizer-playback">
         <div className="flex items-center justify-between text-sm">
           <span className="font-semibold">Playback speed</span>
           <span className="text-muted-foreground">{speed} ms</span>

@@ -48,10 +48,10 @@ type PanelBuilderProps = {
 };
 
 export const defaultLayout: Layout = [
-  { i: 'controls', x: 0, y: 0, w: 4, h: 6 },
+  { i: 'controls', x: 0, y: 0, w: 4, h: 10 },
   { i: 'editor', x: 0, y: 6, w: 4, h: 10 },
   { i: 'canvas', x: 4, y: 0, w: 8, h: 12 },
-  { i: 'learn-more', x: 4, y: 12, w: 8, h: 6 },
+  { i: 'learn-more', x: 4, y: 12, w: 8, h: 8 },
 ];
 
 export default function buildBstPanels(props: PanelBuilderProps): PanelDefinition[] {
@@ -99,7 +99,7 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
       minW: 3,
       minH: 5,
       maxH: 16,
-      maxContentHeight: 400,
+      maxContentHeight: 600,
       content: (
         <BstControls
           inputValue={inputValue}

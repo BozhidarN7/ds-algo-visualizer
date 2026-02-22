@@ -186,7 +186,7 @@ export default function VisualizerLayout({
   }, []);
 
   return (
-    <section className="flex w-full flex-col gap-4">
+    <section className="flex w-full flex-col gap-4" data-tour="visualizer-layout">
       <div className="flex items-center justify-between">
         <div className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
           Workspace layout

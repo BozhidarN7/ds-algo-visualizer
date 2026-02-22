@@ -22,7 +22,10 @@ export default function BstLearnMorePanel({
   const selectedPreset = presets.find((preset) => preset.id === selectedPresetId);
 
   return (
-    <div className="rounded-3xl border border-border/70 bg-muted/20 p-6">
+    <div
+      className="rounded-3xl border border-border/70 bg-muted/20 p-6"
+      data-tour="visualizer-learn-more"
+    >
       <Tabs defaultValue="overview" className="flex flex-col gap-6">
         <div className="flex flex-wrap items-center justify-between gap-4">
           <div className="flex flex-col gap-1">
@@ -90,7 +93,10 @@ export default function BstLearnMorePanel({
         </TabsContent>
 
         <TabsContent value="presets" className="mt-0">
-          <div className="flex flex-col gap-4 sm:flex-row sm:items-center">
+          <div
+            className="flex flex-col gap-4 sm:flex-row sm:items-center"
+            data-tour="visualizer-presets"
+          >
             <div className="flex-1">
               <label className="text-sm font-semibold">Choose a preset</label>
               <select

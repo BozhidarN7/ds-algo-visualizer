@@ -126,6 +126,89 @@
 }
 
 @layer components {
+  .driver-popover {
+    background: hsl(var(--popover));
+    color: hsl(var(--popover-foreground));
+    border: 1px solid hsl(var(--border));
+    border-radius: var(--radius-2xl);
+    box-shadow: 0 18px 50px -24px hsl(var(--foreground) / 0.4);
+    padding: 16px;
+    max-width: 320px;
+  }
+
+  .driver-popover-title {
+    font-size: 0.95rem;
+    font-weight: 600;
+    margin-bottom: 4px;
+  }
+
+  .driver-popover-description {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.85rem;
+    line-height: 1.4;
+  }
+
+  .driver-popover-progress-text {
+    color: hsl(var(--muted-foreground));
+    font-size: 0.75rem;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .driver-popover-footer {
+    margin-top: 12px;
+    gap: 8px;
+  }
+
+  .driver-popover-close-btn {
+    color: hsl(var(--muted-foreground));
+    transition: color 0.2s ease;
+  }
+
+  .driver-popover-close-btn:hover {
+    color: hsl(var(--foreground));
+  }
+
+  .driver-popover-prev-btn,
+  .driver-popover-next-btn {
+    border-radius: 999px;
+    border: 1px solid hsl(var(--border));
+    padding: 6px 14px;
+    font-size: 0.8rem;
+    font-weight: 600;
+    transition:
+      background-color 0.2s ease,
+      color 0.2s ease,
+      border-color 0.2s ease;
+  }
+
+  .driver-popover-next-btn {
+    background: hsl(var(--foreground));
+    color: hsl(var(--background));
+    border-color: transparent;
+  }
+
+  .driver-popover-next-btn:hover {
+    background: hsl(var(--foreground) / 0.9);
+  }
+
+  .driver-popover-prev-btn {
+    background: hsl(var(--background));
+    color: hsl(var(--foreground));
+  }
+
+  .driver-popover-prev-btn:hover {
+    background: hsl(var(--muted));
+  }
+
+  .driver-popover-arrow {
+    color: hsl(var(--popover));
+  }
+
+  .driver-overlay {
+    background: hsl(var(--foreground) / 0.45);
+  }
+
   .react-resizable-handle {
     opacity: 0;
     z-index: 10;

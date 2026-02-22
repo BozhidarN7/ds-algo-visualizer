@@ -1,6 +1,9 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { driver } from 'driver.js';
+import 'driver.js/dist/driver.css';
+import { useEffect, useMemo, useState } from 'react';
+import { usePathname } from 'next/navigation';
 
 import type { BstEvent, BstTree } from '@/data-structures/trees/bst';
 import type { ExploreCatalogEntry } from '@/data/explore-catalog';
@@ -14,6 +17,7 @@ import {
 import { traverseBst } from '@/algorithms/trees/bst';
 import VisualizerLayout from '@/components/VisualizerLayout';
 import { executeBstRunner } from '@/components/BstCodeEditor/utils/runner';
+import { getVisualizerTour } from '@/data/visualizer-onboarding';
 import { buildLayout, depthSpacing, getMaxDepth, horizontalSpacing } from './utils/bst-layout';
 import { compareNumbers, parseInputValue, useEventPlayback } from './utils/bst-helpers';
 import buildBstPanels, { defaultLayout } from './utils/bst-panels';
@@ -37,6 +41,39 @@ export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizer
   const [runnerMarkers, setRunnerMarkers] = useState<
     Array<{ message: string; lineNumber: number; column: number }>
   >([]);
+  const pathname = usePathname();
+
+  useEffect(() => {
+    const tourConfig = getVisualizerTour(pathname);
+    if (!tourConfig) {
+      return;
+    }
+
+    const stored = window.localStorage.getItem(tourConfig.storageKey);
+    if (stored === 'completed') {
+      return;
+    }
+
+    const tour = driver({
+      showProgress: true,
+      allowClose: true,
+      stagePadding: 8,
+      stageRadius: 16,
+      steps: tourConfig.steps,
+      onDestroyed: () => {
+        window.localStorage.setItem(tourConfig.storageKey, 'completed');
+      },
+    });
+
+    const startTour = window.requestAnimationFrame(() => {
+      tour.drive();
+    });
+
+    return () => {
+      window.cancelAnimationFrame(startTour);
+      tour.destroy();
+    };
+  }, [pathname]);
 
   const selectedPreset = useMemo(() => {
     return presets.find((item) => item.id === selectedPresetId) ?? presets[0];

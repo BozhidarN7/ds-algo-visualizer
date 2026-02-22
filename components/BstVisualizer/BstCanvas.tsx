@@ -89,7 +89,10 @@ export default function BstCanvas({
   }, [layout, nodeById]);
 
   return (
-    <Card className="flex h-full w-full flex-col gap-4 border-border/70 p-6">
+    <Card
+      className="flex h-full w-full flex-col gap-4 border-border/70 p-6"
+      data-tour="visualizer-canvas"
+    >
       <div className="flex items-center justify-between text-sm text-muted-foreground">
         <span>Tree canvas</span>
         <span>{eventsCount} events</span>
