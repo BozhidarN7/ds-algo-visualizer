@@ -8,7 +8,8 @@ import {
   AccordionItem,
   AccordionTrigger,
 } from '@/components/ui/accordion';
-import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
+import ThemeToggle from '@/components/ThemeToggle';
+import HomePreview from '@/components/HomePreview/HomePreview';
 
 const featureItems = [
   {
@@ -110,14 +111,17 @@ export default function Home() {
               FAQ
             </Link>
           </nav>
-          <Button asChild>
-            <Link href="/explore">Start Learning</Link>
-          </Button>
+          <div className="flex items-center gap-3">
+            <ThemeToggle />
+            <Button asChild>
+              <Link href="/explore">Start Learning</Link>
+            </Button>
+          </div>
         </header>
         <main className="relative mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 pb-24 pt-10">
           <section className="grid items-center gap-10 lg:grid-cols-[1.1fr_0.9fr]">
             <div className="flex flex-col gap-6">
-              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border/70 bg-background/80 px-4 py-2 text-xs font-medium text-muted-foreground">
+              <div className="inline-flex w-fit items-center gap-2 rounded-full border border-border/70 bg-background/80 px-4 py-2 text-xs font-medium text-muted-foreground transition duration-300 ease-out hover:-translate-y-0.5 hover:bg-background">
                 Interactive visual learning for algorithms & data structures
               </div>
               <h1 className="text-4xl font-semibold leading-tight tracking-tight sm:text-5xl">
@@ -143,24 +147,36 @@ export default function Home() {
                 <span>Dark mode ready</span>
               </div>
             </div>
-            <Card className="relative overflow-hidden border-border/70 bg-background/80 p-6 shadow-xl">
+            <Card className="relative overflow-hidden border-border/70 bg-background/80 p-6 shadow-xl transition duration-300 ease-out hover:-translate-y-1 hover:shadow-2xl">
+              <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(56,189,248,0.12),transparent_45%)] opacity-0 transition-opacity duration-500 ease-out hover:opacity-100" />
               <div className="flex items-center justify-between text-xs text-muted-foreground">
                 <span>Graph Playground</span>
                 <span className="rounded-full border border-border/60 px-2 py-0.5">Live</span>
               </div>
               <div className="mt-6 grid gap-4">
                 <div className="grid grid-cols-3 gap-4">
-                  <div className="h-16 rounded-2xl bg-muted" />
-                  <div className="h-16 rounded-2xl bg-muted" />
-                  <div className="h-16 rounded-2xl bg-muted" />
+                  <div className="h-16 rounded-2xl bg-muted/70 shadow-inner transition duration-300 ease-out hover:-translate-y-1" />
+                  <div className="h-16 rounded-2xl bg-muted/70 shadow-inner transition duration-300 ease-out hover:-translate-y-1" />
+                  <div className="h-16 rounded-2xl bg-muted/70 shadow-inner transition duration-300 ease-out hover:-translate-y-1" />
                 </div>
                 <div className="flex items-center justify-between rounded-2xl border border-border/60 bg-muted/50 px-4 py-3">
                   <span className="text-xs text-muted-foreground">Traversal Steps</span>
                   <span className="text-sm font-medium">12 / 34</span>
                 </div>
                 <div className="grid grid-cols-2 gap-4">
-                  <div className="h-24 rounded-2xl border border-border/60 bg-background" />
-                  <div className="h-24 rounded-2xl border border-border/60 bg-background" />
+                  <div className="h-24 rounded-2xl border border-border/60 bg-background p-3">
+                    <div className="flex h-full items-end gap-2">
+                      <div className="h-1/2 w-2 rounded-full bg-primary/60" />
+                      <div className="h-2/3 w-2 rounded-full bg-primary/40" />
+                      <div className="h-4/5 w-2 rounded-full bg-primary/70" />
+                      <div className="h-1/3 w-2 rounded-full bg-primary/30" />
+                    </div>
+                  </div>
+                  <div className="h-24 rounded-2xl border border-border/60 bg-background p-3">
+                    <div className="flex h-full items-center justify-center">
+                      <div className="h-12 w-12 rounded-full border border-dashed border-border/70" />
+                    </div>
+                  </div>
                 </div>
               </div>
             </Card>
@@ -181,7 +197,10 @@ export default function Home() {
             </div>
             <div className="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
               {featureItems.map((item) => (
-                <Card key={item.title} className="border-border/70 p-6 shadow-sm">
+                <Card
+                  key={item.title}
+                  className="border-border/70 p-6 shadow-sm transition duration-300 ease-out hover:-translate-y-1 hover:shadow-md"
+                >
                   <div className="flex flex-col gap-3">
                     <h3 className="text-lg font-semibold">{item.title}</h3>
                     <p className="text-sm text-muted-foreground">{item.description}</p>
@@ -210,28 +229,7 @@ export default function Home() {
                 <Link href="/explore">Try the Playground</Link>
               </Button>
             </div>
-            <Tabs defaultValue="graphs" className="w-full">
-              <TabsList className="grid w-full grid-cols-3">
-                <TabsTrigger value="graphs">Graphs</TabsTrigger>
-                <TabsTrigger value="trees">Trees</TabsTrigger>
-                <TabsTrigger value="sorting">Sorting</TabsTrigger>
-              </TabsList>
-              <TabsContent value="graphs">
-                <Card className="mt-4 border-border/70 p-6">
-                  <div className="h-48 rounded-2xl border border-dashed border-border/70 bg-background" />
-                </Card>
-              </TabsContent>
-              <TabsContent value="trees">
-                <Card className="mt-4 border-border/70 p-6">
-                  <div className="h-48 rounded-2xl border border-dashed border-border/70 bg-background" />
-                </Card>
-              </TabsContent>
-              <TabsContent value="sorting">
-                <Card className="mt-4 border-border/70 p-6">
-                  <div className="h-48 rounded-2xl border border-dashed border-border/70 bg-background" />
-                </Card>
-              </TabsContent>
-            </Tabs>
+            <HomePreview />
           </section>
 
           <section className="grid gap-6 md:grid-cols-3">
