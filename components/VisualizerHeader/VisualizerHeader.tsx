@@ -1,5 +1,6 @@
 import Link from 'next/link';
 
+import ThemeToggle from '@/components/ThemeToggle';
 import { Button } from '@/components/ui/button';
 
 type VisualizerHeaderProps = {
@@ -17,6 +18,7 @@ export default function VisualizerHeader({ title }: VisualizerHeaderProps) {
           <span>{title}</span>
         </div>
         <nav className="flex items-center gap-3">
+          <ThemeToggle />
           <Button variant="outline" asChild>
             <Link href="/">Home</Link>
           </Button>
