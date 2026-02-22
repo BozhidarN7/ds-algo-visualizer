@@ -16,6 +16,7 @@ type BstControlsProps = {
   onTogglePlay: () => void;
   onStep: () => void;
   onReset: () => void;
+  isPlaybackDisabled?: boolean;
 };
 
 export default function BstControls({
@@ -33,6 +34,7 @@ export default function BstControls({
   onTogglePlay,
   onStep,
   onReset,
+  isPlaybackDisabled = false,
 }: BstControlsProps) {
   return (
     <Card className="flex flex-col gap-6 border-border/70 p-6">
@@ -92,15 +94,16 @@ export default function BstControls({
             onSpeedChange(Number(event.target.value));
           }}
           className="h-2 w-full accent-foreground"
+          disabled={isPlaybackDisabled}
         />
         <div className="flex flex-wrap gap-3">
-          <Button variant="secondary" onClick={onTogglePlay}>
+          <Button variant="secondary" onClick={onTogglePlay} disabled={isPlaybackDisabled}>
             {isPlaying ? 'Pause' : 'Play'}
           </Button>
-          <Button variant="outline" onClick={onStep}>
+          <Button variant="outline" onClick={onStep} disabled={isPlaybackDisabled}>
             Step
           </Button>
-          <Button variant="ghost" onClick={onReset}>
+          <Button variant="ghost" onClick={onReset} disabled={isPlaybackDisabled}>
             Reset
           </Button>
         </div>

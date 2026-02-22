@@ -15,6 +15,7 @@ type BstCanvasProps = {
   message: string | number | boolean;
   svgWidth: number;
   svgHeight: number;
+  errorMessage?: string | null;
 };
 
 export default function BstCanvas({
@@ -23,6 +24,7 @@ export default function BstCanvas({
   eventsCount,
   message,
   svgHeight,
+  errorMessage,
 }: BstCanvasProps) {
   const nodeById = useMemo(() => {
     return Object.fromEntries(layout.map((node) => [node.id, node]));
@@ -93,7 +95,7 @@ export default function BstCanvas({
         <span>{eventsCount} events</span>
       </div>
       <div
-        className="w-full overflow-hidden rounded-2xl border border-border/70 bg-muted/20"
+        className="relative w-full overflow-hidden rounded-2xl border border-border/70 bg-muted/20"
         style={{ height: Math.max(svgHeight, 240) }}
       >
         <ReactFlow
@@ -113,6 +115,13 @@ export default function BstCanvas({
           <Background gap={24} className="text-muted-foreground/40" />
           <Controls showInteractive={false} />
         </ReactFlow>
+        {errorMessage ? (
+          <div className="absolute inset-0 flex items-center justify-center bg-destructive/10 px-6">
+            <div className="rounded-2xl border border-destructive/30 bg-background px-4 py-3 text-sm text-destructive">
+              {errorMessage}
+            </div>
+          </div>
+        ) : null}
       </div>
       <div className="rounded-2xl border border-border/70 bg-background/80 p-4 text-sm text-muted-foreground">
         {message}

@@ -1,3 +1,5 @@
+import { bstFullSource } from './bst-code';
+
 export type ExploreCatalogEntryStatus = 'live' | 'coming-soon';
 
 export type ExploreCatalogEntry = {
@@ -18,6 +20,7 @@ export type ExploreCatalogEntry = {
     title: string;
     description: string;
     values: number[];
+    code: string;
   }>;
 };
 
@@ -72,18 +75,36 @@ const exploreCatalog: ExploreCatalogCategory[] = [
             title: 'Balanced starter',
             description: 'A symmetric tree with even depth for quick lookups.',
             values: [8, 4, 12, 2, 6, 10, 14],
+            code: `${bstFullSource}
+
+export function run(tree) {
+  const traversal = traverseBst(tree, 'in-order');
+  return traversal.events;
+}`,
           },
           {
             id: 'skewed',
             title: 'Skewed chain',
             description: 'Ascending inserts create a degenerate, list-like tree.',
             values: [2, 4, 6, 8, 10, 12, 14],
+            code: `${bstFullSource}
+
+export function run(tree) {
+  const traversal = traverseBst(tree, 'pre-order');
+  return traversal.events;
+}`,
           },
           {
             id: 'random',
             title: 'Random mix',
             description: 'A deterministic random-looking set to compare shapes.',
             values: [9, 3, 11, 1, 6, 13, 4],
+            code: `${bstFullSource}
+
+export function run(tree) {
+  const traversal = traverseBst(tree, 'post-order');
+  return traversal.events;
+}`,
           },
         ],
       },
