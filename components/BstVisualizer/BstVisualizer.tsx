@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useState } from 'react';
+import { useMemo, useState } from 'react';
 
 import type { BstEvent, BstTree } from '@/data-structures/trees/bst';
 import type { ExploreCatalogEntry } from '@/data/explore-catalog';
@@ -12,12 +12,11 @@ import {
   insertValue,
 } from '@/data-structures/trees/bst';
 import { traverseBst } from '@/algorithms/trees/bst';
-import BstCodeEditor from '@/components/BstCodeEditor';
+import VisualizerLayout from '@/components/VisualizerLayout';
 import { executeBstRunner } from '@/components/BstCodeEditor/utils/runner';
-import BstCanvas from './BstCanvas';
-import BstControls from './BstControls';
-import BstLearnMorePanel from './BstLearnMorePanel';
 import { buildLayout, depthSpacing, getMaxDepth, horizontalSpacing } from './utils/bst-layout';
+import { compareNumbers, parseInputValue, useEventPlayback } from './utils/bst-helpers';
+import buildBstPanels, { defaultLayout } from './utils/bst-panels';
 
 type PresetDefinition = NonNullable<ExploreCatalogEntry['presets']>[number];
 
@@ -25,61 +24,6 @@ type BstVisualizerProps = {
   learnMore?: ExploreCatalogEntry['learnMore'];
   presets?: PresetDefinition[];
 };
-
-function compareNumbers(left: number, right: number): number {
-  return left - right;
-}
-
-function parseInputValue(value: string): number | null {
-  const parsed = Number(value);
-
-  if (Number.isNaN(parsed)) {
-    return null;
-  }
-
-  return parsed;
-}
-
-function useEventPlayback(
-  events: BstEvent[],
-  speed: number
-): [number, boolean, (value: boolean) => void, () => void, () => void] {
-  const [index, setIndex] = useState(0);
-  const [isPlaying, setIsPlaying] = useState(false);
-
-  useEffect(() => {
-    if (!isPlaying) {
-      return undefined;
-    }
-
-    const interval = window.setInterval(() => {
-      setIndex((current) => {
-        const next = current + 1;
-        if (next >= events.length) {
-          setIsPlaying(false);
-          return current;
-        }
-
-        return next;
-      });
-    }, speed);
-
-    return () => {
-      window.clearInterval(interval);
-    };
-  }, [events.length, isPlaying, speed]);
-
-  function reset(): void {
-    setIndex(0);
-    setIsPlaying(false);
-  }
-
-  function stepForward(): void {
-    setIndex((current) => Math.min(current + 1, Math.max(events.length - 1, 0)));
-  }
-
-  return [index, isPlaying, setIsPlaying, reset, stepForward];
-}
 
 export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizerProps) {
   const [tree, setTree] = useState<BstTree<number>>(() => createBst<number>());
@@ -247,7 +191,7 @@ export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizer
   const isPlaybackDisabled = runError !== null;
 
   return (
-    <section className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-6 py-10">
+    <section className="flex w-full flex-col gap-6 px-6 py-10">
       <header className="flex flex-col gap-3">
         <p className="text-sm font-semibold uppercase tracking-[0.2em] text-muted-foreground">
           BST Visualizer
@@ -261,57 +205,49 @@ export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizer
         </p>
       </header>
 
-      <div className="grid gap-6 lg:grid-cols-[0.5fr_0.5fr]">
-        <div className="flex flex-col gap-6">
-          <BstControls
-            inputValue={inputValue}
-            onInputChange={setInputValue}
-            onInsert={handleInsert}
-            onSearch={handleSearch}
-            onDelete={handleDelete}
-            selectedTraversal={selectedTraversal}
-            onTraversalChange={setSelectedTraversal}
-            onTraversal={handleTraversal}
-            speed={speed}
-            onSpeedChange={setSpeed}
-            isPlaying={isPlaying}
-            onTogglePlay={() => {
-              setIsPlaying(!isPlaying);
-            }}
-            onStep={stepForward}
-            onReset={resetPlayback}
-            isPlaybackDisabled={isPlaybackDisabled}
-          />
-          <BstCodeEditor
-            code={editorCode}
-            onCodeChange={setEditorCode}
-            onRun={handleRunCode}
-            onReset={handleResetToPreset}
-            onLoadPresetCode={handleLoadPresetCode}
-            selectedPresetTitle={selectedPreset?.title}
-            error={runError}
-            markers={runnerMarkers}
-          />
-        </div>
-        <BstCanvas
-          layout={layout}
-          activeNodeId={activeNodeId}
-          eventsCount={events.length}
-          message={
-            events[currentIndex]?.meta?.message ??
-            'Run an operation to see step-by-step event playback.'
-          }
-          svgWidth={svgWidth}
-          svgHeight={svgHeight}
-          errorMessage={runError}
-        />
-      </div>
-      <BstLearnMorePanel
-        learnMore={learnMore}
-        presets={presets}
-        selectedPresetId={selectedPresetId}
-        onPresetChange={setSelectedPresetId}
-        onPresetLoad={handlePresetLoad}
+      <VisualizerLayout
+        storageKey="bst-layout-v1"
+        defaultLayout={defaultLayout}
+        panels={buildBstPanels({
+          inputValue,
+          onInputChange: setInputValue,
+          onInsert: handleInsert,
+          onSearch: handleSearch,
+          onDelete: handleDelete,
+          selectedTraversal,
+          onTraversalChange: setSelectedTraversal,
+          onTraversal: handleTraversal,
+          speed,
+          onSpeedChange: setSpeed,
+          isPlaying,
+          onTogglePlay: () => {
+            setIsPlaying(!isPlaying);
+          },
+          onStep: stepForward,
+          onReset: resetPlayback,
+          isPlaybackDisabled,
+          code: editorCode,
+          onCodeChange: setEditorCode,
+          onRun: handleRunCode,
+          onResetCode: handleResetToPreset,
+          onLoadPresetCode: handleLoadPresetCode,
+          selectedPresetTitle: selectedPreset?.title,
+          error: runError,
+          markers: runnerMarkers,
+          layout,
+          activeNodeId,
+          eventsCount: events.length,
+          message:
+            String(events[currentIndex]?.meta?.message ?? '') ||
+            'Run an operation to see step-by-step event playback.',
+          svgWidth,
+          svgHeight,
+          learnMore,
+          presets,
+          selectedPresetId,
+          onPresetChange: setSelectedPresetId,
+          onPresetLoad: handlePresetLoad,
+        })}
       />
     </section>
   );
