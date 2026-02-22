@@ -124,3 +124,82 @@
     @apply bg-background text-foreground;
   }
 }
+
+@layer components {
+  .react-resizable-handle {
+    opacity: 0;
+    z-index: 10;
+    transition: opacity 0.18s ease;
+  }
+
+  .react-grid-item:focus-within .react-resizable-handle,
+  .react-grid-item:hover .react-resizable-handle {
+    opacity: 1;
+  }
+
+  .react-resizable-handle::after {
+    border-color: hsl(var(--border));
+  }
+
+  .react-resizable-handle-n,
+  .react-resizable-handle-s,
+  .react-resizable-handle-e,
+  .react-resizable-handle-w {
+    background: hsl(var(--border) / 0.45);
+    border-radius: 999px;
+  }
+
+  .react-resizable-handle-n,
+  .react-resizable-handle-s {
+    height: 8px;
+  }
+
+  .react-resizable-handle-e,
+  .react-resizable-handle-w {
+    width: 8px;
+  }
+
+  .react-resizable-handle-n {
+    top: -4px;
+    cursor: n-resize;
+  }
+
+  .react-resizable-handle-s {
+    bottom: -4px;
+    cursor: s-resize;
+  }
+
+  .react-resizable-handle-e {
+    right: -4px;
+    cursor: e-resize;
+  }
+
+  .react-resizable-handle-w {
+    left: -4px;
+    cursor: w-resize;
+  }
+
+  .react-resizable-handle-ne {
+    top: -4px;
+    right: -4px;
+    cursor: ne-resize;
+  }
+
+  .react-resizable-handle-nw {
+    top: -4px;
+    left: -4px;
+    cursor: nw-resize;
+  }
+
+  .react-resizable-handle-se {
+    bottom: -4px;
+    right: -4px;
+    cursor: se-resize;
+  }
+
+  .react-resizable-handle-sw {
+    bottom: -4px;
+    left: -4px;
+    cursor: sw-resize;
+  }
+}

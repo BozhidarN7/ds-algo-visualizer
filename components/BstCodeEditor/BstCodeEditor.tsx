@@ -81,7 +81,7 @@ export default function BstCodeEditor({
   const editorTheme = resolvedTheme === 'dark' ? 'vs-dark' : 'light';
 
   return (
-    <Card className="flex flex-col gap-4 border-border/70 p-6">
+    <Card className="flex h-full w-full flex-col gap-4 border-border/70 p-6">
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="flex flex-col">
           <span className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
@@ -99,9 +99,9 @@ export default function BstCodeEditor({
           <Button onClick={onRun}>Run</Button>
         </div>
       </div>
-      <div className="overflow-hidden rounded-2xl border border-border/70">
+      <div className="flex-1 overflow-hidden rounded-2xl border border-border/70">
         <Editor
-          height="320px"
+          height="100%"
           defaultLanguage="typescript"
           value={code}
           theme={editorTheme}

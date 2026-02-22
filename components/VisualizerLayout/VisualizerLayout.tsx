@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useMemo, useRef, useState } from 'react';
+import { useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import type { Layout } from 'react-grid-layout';
 import { Responsive } from 'react-grid-layout/legacy';
 
@@ -17,6 +17,8 @@ export type PanelDefinition = {
   content: React.ReactNode;
   minW?: number;
   minH?: number;
+  maxH?: number;
+  maxContentHeight?: number;
 };
 
 type LayoutState = {
@@ -93,15 +95,18 @@ function applyMinConstraints(
       }
       const minW = panel.minW ?? 2;
       const minH = panel.minH ?? 2;
+      const maxH = panel.maxH;
       const w = Math.max(item.w, minW);
       const h = Math.max(item.h, minH);
+      const boundedH = typeof maxH === 'number' ? Math.min(h, maxH) : h;
 
       return {
         ...item,
         minW,
         minH,
+        maxH,
         w,
-        h,
+        h: boundedH,
       };
     })
     .filter((item): item is Layout[number] => item !== null);
@@ -140,22 +145,31 @@ export default function VisualizerLayout({
   });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState(0);
+  const [activeBreakpoint, setActiveBreakpoint] = useState<'lg' | 'md' | 'sm'>('lg');
 
   useEffect(() => {
     saveLayout(storageKey, layout);
   }, [layout, storageKey]);
 
-  const layouts = useMemo<Record<'lg' | 'md', Layout>>(() => {
+  const layouts = useMemo<Record<'lg' | 'md' | 'sm', Layout>>(() => {
     return {
       lg: layout,
       md: layout,
+      sm: layout,
     };
   }, [layout]);
 
-  useEffect(() => {
+  const isResizable = activeBreakpoint !== 'sm';
+
+  useLayoutEffect(() => {
     const element = containerRef.current;
     if (!element) {
       return undefined;
+    }
+
+    const initialSize = element.getBoundingClientRect();
+    if (initialSize.width > 0) {
+      setContainerWidth(initialSize.width);
     }
 
     const observer = new ResizeObserver((entries) => {
@@ -187,21 +201,33 @@ export default function VisualizerLayout({
           Reset layout
         </Button>
       </div>
-      <div ref={containerRef} className="w-full">
+      <div ref={containerRef} className="h-full w-full">
         {containerWidth > 0 ? (
           <Responsive
             className="layout"
             width={containerWidth}
             layouts={layouts}
-            breakpoints={{ lg: 1280, md: 768 }}
-            cols={{ lg: 12, md: 12 }}
+            breakpoints={{ lg: 1280, md: 768, sm: 640 }}
+            cols={{ lg: 12, md: 12, sm: 12 }}
             rowHeight={40}
             compactType="vertical"
             isBounded
             allowOverlap={false}
             isDraggable
-            isResizable
+            isResizable={isResizable}
+            resizeHandles={['s', 'w', 'e', 'n', 'sw', 'nw', 'se', 'ne']}
+            onBreakpointChange={(breakpoint) => {
+              if (breakpoint === 'lg' || breakpoint === 'md' || breakpoint === 'sm') {
+                setActiveBreakpoint(breakpoint);
+              }
+            }}
             onLayoutChange={(nextLayout) => {
+              const constrained = applyMinConstraints(nextLayout as Layout, panelIds, panelById);
+              if (constrained) {
+                setLayout(constrained);
+              }
+            }}
+            onResize={(nextLayout) => {
               const constrained = applyMinConstraints(nextLayout as Layout, panelIds, panelById);
               if (constrained) {
                 setLayout(constrained);
@@ -235,7 +261,7 @@ export default function VisualizerLayout({
               return (
                 <div
                   key={item.i}
-                  className="flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-muted/10 p-3"
+                  className="flex h-full w-full flex-col overflow-visible rounded-3xl border border-border/70 bg-muted/10 p-3"
                 >
                   <div className="flex items-center justify-between pb-3">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
@@ -246,7 +272,12 @@ export default function VisualizerLayout({
                       {panel.title}
                     </div>
                   </div>
-                  <div className="min-h-0 flex-1 overflow-auto">{panel.content}</div>
+                  <div
+                    className="h-full min-h-0 w-full flex-1 overflow-auto"
+                    style={{ maxHeight: panel.maxContentHeight }}
+                  >
+                    {panel.content}
+                  </div>
                 </div>
               );
             })}

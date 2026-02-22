@@ -89,14 +89,14 @@ export default function BstCanvas({
   }, [layout, nodeById]);
 
   return (
-    <Card className="flex flex-col gap-4 border-border/70 p-6">
+    <Card className="flex h-full w-full flex-col gap-4 border-border/70 p-6">
       <div className="flex items-center justify-between text-sm text-muted-foreground">
         <span>Tree canvas</span>
         <span>{eventsCount} events</span>
       </div>
       <div
-        className="relative w-full overflow-hidden rounded-2xl border border-border/70 bg-muted/20"
-        style={{ height: Math.max(svgHeight, 240) }}
+        className="relative w-full flex-1 overflow-auto rounded-2xl border border-border/70 bg-muted/20"
+        style={{ minHeight: Math.max(svgHeight, 240) }}
       >
         <ReactFlow
           nodes={nodes}
@@ -110,7 +110,7 @@ export default function BstCanvas({
           elementsSelectable={false}
           zoomOnDoubleClick={false}
           panOnScroll
-          className="text-foreground"
+          className="h-full w-full text-foreground"
         >
           <Background gap={24} className="text-muted-foreground/40" />
           <Controls showInteractive={false} />

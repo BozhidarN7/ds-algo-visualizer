@@ -98,6 +98,8 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
       title: 'Controls',
       minW: 3,
       minH: 5,
+      maxH: 16,
+      maxContentHeight: 400,
       content: (
         <BstControls
           inputValue={inputValue}
@@ -123,6 +125,8 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
       title: 'Code editor',
       minW: 3,
       minH: 7,
+      maxH: 22,
+      maxContentHeight: 640,
       content: (
         <BstCodeEditor
           code={code}
@@ -141,6 +145,8 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
       title: 'Canvas',
       minW: 6,
       minH: 8,
+      maxH: 30,
+      maxContentHeight: 720,
       content: (
         <BstCanvas
           layout={layout}
@@ -158,6 +164,8 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
       title: 'Learn more',
       minW: 4,
       minH: 4,
+      maxH: 16,
+      maxContentHeight: 400,
       content: (
         <BstLearnMorePanel
           learnMore={learnMore}
