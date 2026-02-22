@@ -6,6 +6,19 @@ export type ExploreCatalogEntry = {
   route: string;
   status: ExploreCatalogEntryStatus;
   tags?: string[];
+  learnMore?: {
+    summary: string;
+    keyPoints: string[];
+    operations: Array<{ label: string; detail: string }>;
+    complexity: Array<{ label: string; detail: string }>;
+    references?: Array<{ label: string; href: string }>;
+  };
+  presets?: Array<{
+    id: string;
+    title: string;
+    description: string;
+    values: number[];
+  }>;
 };
 
 export type ExploreCatalogCategory = {
@@ -25,6 +38,54 @@ const exploreCatalog: ExploreCatalogCategory[] = [
         route: '/bst',
         status: 'live',
         tags: ['tree'],
+        learnMore: {
+          summary:
+            'Binary search trees keep values ordered so every lookup, insert, and delete follows a predictable path from the root.',
+          keyPoints: [
+            'Left subtree values are smaller than the node; right subtree values are larger.',
+            'Traversal order reveals sorted output (in-order) or root-first paths (pre/post).',
+            'Tree shape determines performance, so balanced trees stay fast.',
+          ],
+          operations: [
+            { label: 'Insert', detail: 'Walk left/right until an empty child is found.' },
+            { label: 'Search', detail: 'Compare and move down one branch at a time.' },
+            {
+              label: 'Delete',
+              detail: 'Replace node with child or in-order successor, then rewire links.',
+            },
+          ],
+          complexity: [
+            { label: 'Average', detail: 'O(log n) for search/insert/delete when balanced.' },
+            { label: 'Worst case', detail: 'O(n) when the tree becomes a chain.' },
+            { label: 'Traversal', detail: 'O(n) to visit every node.' },
+          ],
+          references: [
+            {
+              label: 'BST basics (Wikipedia)',
+              href: 'https://en.wikipedia.org/wiki/Binary_search_tree',
+            },
+          ],
+        },
+        presets: [
+          {
+            id: 'balanced',
+            title: 'Balanced starter',
+            description: 'A symmetric tree with even depth for quick lookups.',
+            values: [8, 4, 12, 2, 6, 10, 14],
+          },
+          {
+            id: 'skewed',
+            title: 'Skewed chain',
+            description: 'Ascending inserts create a degenerate, list-like tree.',
+            values: [2, 4, 6, 8, 10, 12, 14],
+          },
+          {
+            id: 'random',
+            title: 'Random mix',
+            description: 'A deterministic random-looking set to compare shapes.',
+            values: [9, 3, 11, 1, 6, 13, 4],
+          },
+        ],
       },
     ],
   },
