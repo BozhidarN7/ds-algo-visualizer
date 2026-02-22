@@ -13,7 +13,7 @@ type EditorMarker = {
   column: number;
 };
 
-type BstCodeEditorProps = {
+type EditorPanelProps = {
   code: string;
   onCodeChange: (value: string) => void;
   onRun: () => void;
@@ -22,6 +22,7 @@ type BstCodeEditorProps = {
   selectedPresetTitle?: string;
   error?: string | null;
   markers?: EditorMarker[];
+  markerOwner: string;
 };
 
 const editorOptions = {
@@ -32,7 +33,7 @@ const editorOptions = {
   automaticLayout: true,
 };
 
-export default function BstCodeEditor({
+export default function EditorPanel({
   code,
   onCodeChange,
   onRun,
@@ -41,7 +42,8 @@ export default function BstCodeEditor({
   selectedPresetTitle,
   error,
   markers = [],
-}: BstCodeEditorProps) {
+  markerOwner,
+}: EditorPanelProps) {
   const editorRef = useRef<import('monaco-editor').editor.IStandaloneCodeEditor | null>(null);
   const { resolvedTheme } = useTheme();
 
@@ -75,8 +77,8 @@ export default function BstCodeEditor({
       return;
     }
 
-    monacoApi.editor.setModelMarkers(model, 'bst-runner', computedMarkers);
-  }, [computedMarkers]);
+    monacoApi.editor.setModelMarkers(model, markerOwner, computedMarkers);
+  }, [computedMarkers, markerOwner]);
 
   const editorTheme = resolvedTheme === 'dark' ? 'vs-dark' : 'light';
 

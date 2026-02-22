@@ -1,11 +1,8 @@
 import type { ExploreCatalogEntry } from '@/data/explore-catalog';
-import type { Layout } from 'react-grid-layout';
 
-import BfsCodeEditor from '@/components/BfsCodeEditor';
-import type { PanelDefinition } from '@/components/VisualizerLayout';
+import { buildPanels, defaultLayout } from '@/components/VisualizerPanels';
+import type { PanelConfig } from '@/components/VisualizerPanels';
 import BfsCanvas from '../BfsCanvas';
-import BfsControls from '../BfsControls';
-import BfsLearnMorePanel from '../BfsLearnMorePanel';
 import { buildLayout } from './bfs-layout';
 
 type PresetDefinition = NonNullable<ExploreCatalogEntry['presets']>[number];
@@ -39,14 +36,9 @@ type PanelBuilderProps = {
   onPresetLoad: () => void;
 };
 
-export const defaultLayout: Layout = [
-  { i: 'controls', x: 0, y: 0, w: 4, h: 10 },
-  { i: 'editor', x: 0, y: 6, w: 4, h: 10 },
-  { i: 'canvas', x: 4, y: 0, w: 8, h: 12 },
-  { i: 'learn-more', x: 4, y: 12, w: 8, h: 8 },
-];
+export { defaultLayout };
 
-export default function buildBfsPanels(props: PanelBuilderProps): PanelDefinition[] {
+export default function buildBfsPanels(props: PanelBuilderProps) {
   const {
     startNode,
     onStartNodeChange,
@@ -76,83 +68,98 @@ export default function buildBfsPanels(props: PanelBuilderProps): PanelDefinitio
     onPresetLoad,
   } = props;
 
-  return [
-    {
-      id: 'controls',
+  const panelConfig: PanelConfig = {
+    controls: {
       title: 'Controls',
-      minW: 3,
-      minH: 5,
-      maxH: 16,
-      maxContentHeight: 600,
-      content: (
-        <BfsControls
-          startNode={startNode}
-          onStartNodeChange={onStartNodeChange}
-          onRun={onRun}
-          speed={speed}
-          onSpeedChange={onSpeedChange}
-          isPlaying={isPlaying}
-          onTogglePlay={onTogglePlay}
-          onStep={onStep}
-          onReset={onReset}
-          isPlaybackDisabled={isPlaybackDisabled}
-        />
-      ),
+      sections: [
+        {
+          id: 'start-node',
+          title: 'Start node',
+          fields: [
+            {
+              type: 'text',
+              id: 'start-node',
+              label: 'Start node',
+              value: startNode,
+              placeholder: 'Enter node label',
+              onChange: onStartNodeChange,
+            },
+          ],
+          actions: [
+            { id: 'run', label: 'Run BFS', onClick: onRun },
+            { id: 'reset', label: 'Reset', onClick: onReset, variant: 'outline' },
+          ],
+        },
+        {
+          id: 'playback',
+          dataTour: 'visualizer-playback',
+          fields: [
+            {
+              type: 'range',
+              id: 'speed',
+              label: 'Playback speed',
+              value: speed,
+              min: 200,
+              max: 1200,
+              step: 100,
+              disabled: isPlaybackDisabled,
+              onChange: onSpeedChange,
+              valueFormatter: (value) => `${value} ms`,
+            },
+          ],
+          actions: [
+            {
+              id: 'toggle-play',
+              label: isPlaying ? 'Pause' : 'Play',
+              onClick: onTogglePlay,
+              variant: 'secondary',
+              disabled: isPlaybackDisabled,
+            },
+            {
+              id: 'step',
+              label: 'Step',
+              onClick: onStep,
+              variant: 'outline',
+              disabled: isPlaybackDisabled,
+            },
+            {
+              id: 'reset-playback',
+              label: 'Reset',
+              onClick: onReset,
+              variant: 'ghost',
+              disabled: isPlaybackDisabled,
+            },
+          ],
+        },
+      ],
     },
-    {
-      id: 'editor',
-      title: 'Code editor',
-      minW: 3,
-      minH: 7,
-      maxH: 22,
-      maxContentHeight: 640,
-      content: (
-        <BfsCodeEditor
-          code={code}
-          onCodeChange={onCodeChange}
-          onRun={onRun}
-          onReset={onRunnerReset}
-          onLoadPresetCode={onLoadPresetCode}
-          selectedPresetTitle={selectedPresetTitle}
-          error={error}
-          markers={markers}
-        />
-      ),
+    editor: {
+      code,
+      onCodeChange,
+      onRun,
+      onReset: onRunnerReset,
+      onLoadPresetCode,
+      selectedPresetTitle,
+      error,
+      markers,
+      markerOwner: 'bfs-runner',
     },
-    {
-      id: 'canvas',
-      title: 'Canvas',
-      minW: 6,
-      minH: 8,
-      maxH: 30,
-      maxContentHeight: 720,
-      content: (
-        <BfsCanvas
-          nodes={layout.nodes}
-          edges={layout.edges}
-          activeNodeId={activeNodeId}
-          eventsCount={eventsCount}
-          message={message}
-          errorMessage={error}
-        />
-      ),
+    canvas: {
+      title: 'Graph canvas',
+      eventsCount,
+      message,
+      errorMessage: error,
+      content: <BfsCanvas nodes={layout.nodes} edges={layout.edges} activeNodeId={activeNodeId} />,
     },
-    {
-      id: 'learn-more',
-      title: 'Learn more',
-      minW: 4,
-      minH: 4,
-      maxH: 16,
-      maxContentHeight: 400,
-      content: (
-        <BfsLearnMorePanel
-          learnMore={learnMore}
-          presets={presets}
-          selectedPresetId={selectedPresetId}
-          onPresetChange={onPresetChange}
-          onPresetLoad={onPresetLoad}
-        />
-      ),
+    learnMore: {
+      title: 'Breadth-First Search Guide',
+      learnMore,
+      presets,
+      selectedPresetId,
+      onPresetChange,
+      onPresetLoad,
     },
-  ];
+  };
+
+  return buildPanels(panelConfig);
 }

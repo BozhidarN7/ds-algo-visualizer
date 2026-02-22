@@ -1,11 +1,8 @@
 import type { ExploreCatalogEntry } from '@/data/explore-catalog';
-import type { Layout } from 'react-grid-layout';
 
-import BstCodeEditor from '@/components/BstCodeEditor';
-import type { PanelDefinition } from '@/components/VisualizerLayout';
+import { buildPanels, defaultLayout } from '@/components/VisualizerPanels';
+import type { PanelConfig } from '@/components/VisualizerPanels';
 import BstCanvas from '../BstCanvas';
-import BstControls from '../BstControls';
-import BstLearnMorePanel from '../BstLearnMorePanel';
 import { buildLayout } from './bst-layout';
 
 type PresetDefinition = NonNullable<ExploreCatalogEntry['presets']>[number];
@@ -38,7 +35,6 @@ type PanelBuilderProps = {
   activeNodeId: string | null;
   eventsCount: number;
   message: string;
-  svgWidth: number;
   svgHeight: number;
   learnMore?: ExploreCatalogEntry['learnMore'];
   presets: PresetDefinition[];
@@ -47,14 +43,9 @@ type PanelBuilderProps = {
   onPresetLoad: () => void;
 };
 
-export const defaultLayout: Layout = [
-  { i: 'controls', x: 0, y: 0, w: 4, h: 10 },
-  { i: 'editor', x: 0, y: 6, w: 4, h: 10 },
-  { i: 'canvas', x: 4, y: 0, w: 8, h: 12 },
-  { i: 'learn-more', x: 4, y: 12, w: 8, h: 8 },
-];
+export { defaultLayout };
 
-export default function buildBstPanels(props: PanelBuilderProps): PanelDefinition[] {
+export default function buildBstPanels(props: PanelBuilderProps) {
   const {
     inputValue,
     onInputChange,
@@ -83,7 +74,6 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
     activeNodeId,
     eventsCount,
     message,
-    svgWidth,
     svgHeight,
     learnMore,
     presets,
@@ -92,89 +82,128 @@ export default function buildBstPanels(props: PanelBuilderProps): PanelDefinitio
     onPresetLoad,
   } = props;
 
-  return [
-    {
-      id: 'controls',
+  const panelConfig: PanelConfig = {
+    controls: {
       title: 'Controls',
-      minW: 3,
-      minH: 5,
-      maxH: 16,
-      maxContentHeight: 600,
-      content: (
-        <BstControls
-          inputValue={inputValue}
-          onInputChange={onInputChange}
-          onInsert={onInsert}
-          onSearch={onSearch}
-          onDelete={onDelete}
-          selectedTraversal={selectedTraversal}
-          onTraversalChange={onTraversalChange}
-          onTraversal={onTraversal}
-          speed={speed}
-          onSpeedChange={onSpeedChange}
-          isPlaying={isPlaying}
-          onTogglePlay={onTogglePlay}
-          onStep={onStep}
-          onReset={onReset}
-          isPlaybackDisabled={isPlaybackDisabled}
-        />
-      ),
+      sections: [
+        {
+          id: 'node-input',
+          title: 'Node value',
+          fields: [
+            {
+              type: 'text',
+              id: 'node-value',
+              label: 'Node value',
+              value: inputValue,
+              placeholder: 'Enter a number',
+              inputMode: 'numeric',
+              onChange: onInputChange,
+            },
+          ],
+          actions: [
+            { id: 'insert', label: 'Insert', onClick: onInsert },
+            { id: 'search', label: 'Search', onClick: onSearch, variant: 'secondary' },
+            { id: 'delete', label: 'Delete', onClick: onDelete, variant: 'outline' },
+          ],
+        },
+        {
+          id: 'traversal',
+          title: 'Traversal',
+          dataTour: 'visualizer-traversal',
+          fields: [
+            {
+              type: 'select',
+              id: 'traversal-select',
+              label: 'Traversal',
+              value: selectedTraversal,
+              options: [
+                { label: 'In-order', value: 'in-order' },
+                { label: 'Pre-order', value: 'pre-order' },
+                { label: 'Post-order', value: 'post-order' },
+              ],
+              onChange: onTraversalChange,
+            },
+          ],
+          actions: [
+            {
+              id: 'run-traversal',
+              label: 'Run traversal',
+              onClick: onTraversal,
+              variant: 'secondary',
+            },
+          ],
+        },
+        {
+          id: 'playback',
+          dataTour: 'visualizer-playback',
+          fields: [
+            {
+              type: 'range',
+              id: 'speed',
+              label: 'Playback speed',
+              value: speed,
+              min: 200,
+              max: 1200,
+              step: 100,
+              disabled: isPlaybackDisabled,
+              onChange: onSpeedChange,
+              valueFormatter: (value) => `${value} ms`,
+            },
+          ],
+          actions: [
+            {
+              id: 'toggle-play',
+              label: isPlaying ? 'Pause' : 'Play',
+              onClick: onTogglePlay,
+              variant: 'secondary',
+              disabled: isPlaybackDisabled,
+            },
+            {
+              id: 'step',
+              label: 'Step',
+              onClick: onStep,
+              variant: 'outline',
+              disabled: isPlaybackDisabled,
+            },
+            {
+              id: 'reset-playback',
+              label: 'Reset',
+              onClick: onReset,
+              variant: 'ghost',
+              disabled: isPlaybackDisabled,
+            },
+          ],
+        },
+      ],
     },
-    {
-      id: 'editor',
-      title: 'Code editor',
-      minW: 3,
-      minH: 7,
-      maxH: 22,
-      maxContentHeight: 640,
-      content: (
-        <BstCodeEditor
-          code={code}
-          onCodeChange={onCodeChange}
-          onRun={onRun}
-          onReset={onResetCode}
-          onLoadPresetCode={onLoadPresetCode}
-          selectedPresetTitle={selectedPresetTitle}
-          error={error}
-          markers={markers}
-        />
-      ),
+    editor: {
+      code,
+      onCodeChange,
+      onRun,
+      onReset: onResetCode,
+      onLoadPresetCode,
+      selectedPresetTitle,
+      error,
+      markers,
+      markerOwner: 'bst-runner',
     },
-    {
-      id: 'canvas',
-      title: 'Canvas',
-      minW: 6,
-      minH: 8,
-      maxH: 30,
-      maxContentHeight: 720,
-      content: (
-        <BstCanvas
-          layout={layout}
-          activeNodeId={activeNodeId}
-          eventsCount={eventsCount}
-          message={message}
-          svgWidth={svgWidth}
-          svgHeight={svgHeight}
-          errorMessage={error}
-        />
-      ),
+    canvas: {
+      title: 'Tree canvas',
+      eventsCount,
+      message,
+      errorMessage: error,
+      minHeight: Math.max(svgHeight, 240),
+      content: <BstCanvas layout={layout} activeNodeId={activeNodeId} svgHeight={svgHeight} />,
     },
-    {
-      id: 'learn-more',
-      title: 'Learn more',
-      minW: 4,
-      minH: 4,
-      maxH: 16,
-      maxContentHeight: 400,
-      content: (
-        <BstLearnMorePanel
-          learnMore={learnMore}
-          presets={presets}
-          selectedPresetId={selectedPresetId}
-          onPresetChange={onPresetChange}
-          onPresetLoad={onPresetLoad}
-        />
-      ),
+    learnMore: {
+      title: 'Binary Search Tree Guide',
+      learnMore,
+      presets,
+      selectedPresetId,
+      onPresetChange,
+      onPresetLoad,
     },
-  ];
+  };
+
+  return buildPanels(panelConfig);
 }

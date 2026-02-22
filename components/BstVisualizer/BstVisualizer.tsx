@@ -88,7 +88,6 @@ export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizer
   const activeNodeId = events[currentIndex]?.nodeId ?? null;
   const maxDepth = useMemo(() => getMaxDepth(tree.root, 0), [tree.root]);
 
-  const svgWidth = Math.max(layout.length * horizontalSpacing, 320);
   const svgHeight = Math.max(maxDepth * depthSpacing + 120, 240);
 
   function syncTree(): void {
@@ -277,7 +276,6 @@ export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizer
           message:
             String(events[currentIndex]?.meta?.message ?? '') ||
             'Run an operation to see step-by-step event playback.',
-          svgWidth,
           svgHeight,
           learnMore,
           presets,

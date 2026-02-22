@@ -4,7 +4,8 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 type LearnMoreContent = NonNullable<ExploreCatalogEntry['learnMore']>;
 type PresetDefinition = NonNullable<ExploreCatalogEntry['presets']>[number];
 
-type BfsLearnMorePanelProps = {
+type LearnMorePanelProps = {
+  title: string;
   learnMore?: LearnMoreContent;
   presets: PresetDefinition[];
   selectedPresetId: string;
@@ -12,13 +13,14 @@ type BfsLearnMorePanelProps = {
   onPresetLoad: () => void;
 };
 
-export default function BfsLearnMorePanel({
+export default function LearnMorePanel({
+  title,
   learnMore,
   presets,
   selectedPresetId,
   onPresetChange,
   onPresetLoad,
-}: BfsLearnMorePanelProps) {
+}: LearnMorePanelProps) {
   const selectedPreset = presets.find((preset) => preset.id === selectedPresetId);
 
   return (
@@ -32,7 +34,7 @@ export default function BfsLearnMorePanel({
             <p className="text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
               Learn more
             </p>
-            <h2 className="text-lg font-semibold">Breadth-First Search Guide</h2>
+            <h2 className="text-lg font-semibold">{title}</h2>
           </div>
           <TabsList className="flex flex-wrap">
             <TabsTrigger value="overview">Overview</TabsTrigger>
@@ -45,20 +47,13 @@ export default function BfsLearnMorePanel({
 
         <TabsContent value="overview" className="mt-0">
           <p className="max-w-3xl text-sm text-muted-foreground">
-            {learnMore?.summary ??
-              'Breadth-first search explores a graph level by level, using a queue to visit neighbors in order.'}
+            {learnMore?.summary ?? 'Explore the algorithm concepts and see them in action.'}
           </p>
         </TabsContent>
 
         <TabsContent value="concepts" className="mt-0">
           <ul className="flex list-disc flex-col gap-2 pl-4 text-sm text-muted-foreground">
-            {(
-              learnMore?.keyPoints ?? [
-                'A queue tracks the frontier of nodes to explore next.',
-                'Visited nodes are marked to avoid revisiting cycles.',
-                'Exploration proceeds outward by distance from the start node.',
-              ]
-            ).map((point) => (
+            {(learnMore?.keyPoints ?? ['Follow the core idea step by step.']).map((point) => (
               <li key={point}>{point}</li>
             ))}
           </ul>
