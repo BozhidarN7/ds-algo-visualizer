@@ -2,7 +2,7 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import type { Layout } from 'react-grid-layout';
-import { Responsive } from 'react-grid-layout';
+import { Responsive } from 'react-grid-layout/legacy';
 
 import { Button } from '@/components/ui/button';
 
@@ -69,18 +69,77 @@ function saveLayout(storageKey: string, layout: Layout): void {
   window.localStorage.setItem(storageKey, JSON.stringify(payload));
 }
 
+function applyMinConstraints(
+  nextLayout: Layout,
+  panelIds: string[],
+  panelById: Map<PanelId, PanelDefinition>
+): Layout | null {
+  if (!Array.isArray(nextLayout)) {
+    return null;
+  }
+
+  const hasAllPanels = panelIds.every((panelId) => {
+    return nextLayout.some((item) => item.i === panelId);
+  });
+  if (!hasAllPanels) {
+    return null;
+  }
+
+  const normalized = nextLayout
+    .map((item) => {
+      const panel = panelById.get(item.i as PanelId);
+      if (!panel) {
+        return null;
+      }
+      const minW = panel.minW ?? 2;
+      const minH = panel.minH ?? 2;
+      const w = Math.max(item.w, minW);
+      const h = Math.max(item.h, minH);
+
+      return {
+        ...item,
+        minW,
+        minH,
+        w,
+        h,
+      };
+    })
+    .filter((item): item is Layout[number] => item !== null);
+
+  if (normalized.length !== nextLayout.length) {
+    return null;
+  }
+
+  return normalized;
+}
+
+function normalizeLayout(
+  nextLayout: Layout,
+  panelIds: string[],
+  panelById: Map<PanelId, PanelDefinition>,
+  fallback: Layout
+): Layout {
+  const normalized = applyMinConstraints(nextLayout, panelIds, panelById);
+  if (!normalized) {
+    return fallback;
+  }
+
+  return normalized;
+}
+
 export default function VisualizerLayout({
   panels,
   storageKey,
   defaultLayout,
 }: VisualizerLayoutProps) {
   const panelIds = useMemo(() => panels.map((panel) => panel.id), [panels]);
-  const [layout, setLayout] = useState<Layout>(() =>
-    loadLayout(storageKey, defaultLayout, panelIds)
-  );
+  const panelById = useMemo(() => new Map(panels.map((panel) => [panel.id, panel])), [panels]);
+  const [layout, setLayout] = useState<Layout>(() => {
+    const loaded = loadLayout(storageKey, defaultLayout, panelIds);
+    return normalizeLayout(loaded, panelIds, panelById, defaultLayout);
+  });
   const containerRef = useRef<HTMLDivElement | null>(null);
   const [containerWidth, setContainerWidth] = useState(0);
-  const panelById = useMemo(() => new Map(panels.map((panel) => [panel.id, panel])), [panels]);
 
   useEffect(() => {
     saveLayout(storageKey, layout);
@@ -137,8 +196,34 @@ export default function VisualizerLayout({
             breakpoints={{ lg: 1280, md: 768 }}
             cols={{ lg: 12, md: 12 }}
             rowHeight={40}
+            compactType="vertical"
+            isBounded
+            allowOverlap={false}
+            isDraggable
+            isResizable
             onLayoutChange={(nextLayout) => {
-              setLayout(nextLayout as Layout);
+              const constrained = applyMinConstraints(nextLayout as Layout, panelIds, panelById);
+              if (constrained) {
+                setLayout(constrained);
+              }
+            }}
+            onDragStop={(nextLayout) => {
+              const normalized = normalizeLayout(
+                nextLayout as Layout,
+                panelIds,
+                panelById,
+                defaultLayout
+              );
+              setLayout(normalized);
+            }}
+            onResizeStop={(nextLayout) => {
+              const normalized = normalizeLayout(
+                nextLayout as Layout,
+                panelIds,
+                panelById,
+                defaultLayout
+              );
+              setLayout(normalized);
             }}
           >
             {layout.map((item) => {
@@ -148,7 +233,10 @@ export default function VisualizerLayout({
               }
 
               return (
-                <div key={item.i} className="rounded-3xl border border-border/70 bg-muted/10 p-3">
+                <div
+                  key={item.i}
+                  className="flex h-full flex-col overflow-hidden rounded-3xl border border-border/70 bg-muted/10 p-3"
+                >
                   <div className="flex items-center justify-between pb-3">
                     <div className="flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.3em] text-muted-foreground">
                       <span
@@ -158,7 +246,7 @@ export default function VisualizerLayout({
                       {panel.title}
                     </div>
                   </div>
-                  <div className="h-full min-h-0">{panel.content}</div>
+                  <div className="min-h-0 flex-1 overflow-auto">{panel.content}</div>
                 </div>
               );
             })}
