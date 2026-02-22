@@ -214,6 +214,8 @@ export default function VisualizerLayout({
             isBounded
             allowOverlap={false}
             isDraggable
+            // draggableHandle="[data-panel-handle]"
+            draggableCancel="input, textarea, select, option, button, [data-no-drag]"
             isResizable={isResizable}
             resizeHandles={['s', 'w', 'e', 'n', 'sw', 'nw', 'se', 'ne']}
             onBreakpointChange={(breakpoint) => {
