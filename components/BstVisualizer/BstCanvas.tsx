@@ -22,7 +22,6 @@ export default function BstCanvas({
   activeNodeId,
   eventsCount,
   message,
-  svgWidth,
   svgHeight,
 }: BstCanvasProps) {
   const nodeById = useMemo(() => {

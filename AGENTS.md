@@ -14,6 +14,7 @@
 ## Documentation Tooling Requirement
 
 - Always use Context7 MCP when I need library/API documentation, code generation, setup, or configuration steps without me having to explicitly ask.
+- When creating plans save them under `/plans`.
 - When finish implementing a plan from `/plans/` mark it as completed
 - Do not implement plans from `/plans/` marked as completed like that **Status:** Completed ✅
 

@@ -111,7 +111,7 @@ export default function Home() {
             </Link>
           </nav>
           <Button asChild>
-            <Link href="#cta">Start Learning</Link>
+            <Link href="/explore">Start Learning</Link>
           </Button>
         </header>
         <main className="relative mx-auto flex w-full max-w-6xl flex-col gap-24 px-6 pb-24 pt-10">
@@ -129,7 +129,7 @@ export default function Home() {
               </p>
               <div className="flex flex-col gap-3 sm:flex-row">
                 <Button size="lg" asChild>
-                  <Link href="#cta">Start Learning</Link>
+                  <Link href="/explore">Start Learning</Link>
                 </Button>
                 <Button size="lg" variant="outline" asChild>
                   <Link href="#preview">Explore Demos</Link>
@@ -207,7 +207,7 @@ export default function Home() {
                 operations and algorithms.
               </p>
               <Button variant="secondary" className="w-fit" asChild>
-                <Link href="#cta">Try the Playground</Link>
+                <Link href="/explore">Try the Playground</Link>
               </Button>
             </div>
             <Tabs defaultValue="graphs" className="w-full">
@@ -283,7 +283,7 @@ export default function Home() {
             </p>
             <div className="flex flex-col gap-3 sm:flex-row">
               <Button size="lg" variant="secondary" className="w-full sm:w-auto" asChild>
-                <Link href="#preview">Explore Live Demos</Link>
+                <Link href="/explore">Explore Live Demos</Link>
               </Button>
               <Button size="lg" variant="outline" className="w-full sm:w-auto" asChild>
                 <Link href="#features">View Features</Link>
