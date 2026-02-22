@@ -10,7 +10,6 @@ import type { BfsEvent, Graph } from '@/data-structures/graphs/bfs';
 import { createEvent } from '@/data-structures/graphs/bfs';
 import { traverseBfs } from '@/algorithms/graphs/bfs';
 import VisualizerLayout from '@/components/VisualizerLayout';
-import { executeBfsRunner } from '@/components/BfsCodeEditor/utils/runner';
 import { getVisualizerTour } from '@/data/visualizer-onboarding';
 import { buildLayout } from './utils/bfs-layout';
 import { parseNodeInput, useEventPlayback } from './utils/bfs-helpers';
@@ -139,30 +138,6 @@ export default function BfsVisualizer({ learnMore, presets = [] }: BfsVisualizer
     resetPlayback();
     setRunError(null);
     setRunnerMarkers([]);
-  }
-
-  function handleRunCode(): void {
-    const response = executeBfsRunner(editorCode, graph, {
-      createEvent,
-      traverseBfs,
-    });
-
-    if (!response.ok) {
-      setRunError(response.error.message);
-      setRunnerMarkers([
-        {
-          message: response.error.message,
-          lineNumber: 1,
-          column: 1,
-        },
-      ]);
-      return;
-    }
-
-    setRunError(null);
-    setRunnerMarkers([]);
-    setEvents(response.result.events);
-    resetPlayback();
   }
 
   function handleLoadPresetCode(): void {

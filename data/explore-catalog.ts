@@ -1,5 +1,6 @@
 import { bfsFullSource } from './bfs-code';
 import { bstFullSource } from './bst-code';
+import { dfsFullSource } from './dfs-code';
 
 export type ExploreCatalogEntryStatus = 'live' | 'coming-soon';
 
@@ -240,9 +241,117 @@ export function run(graph) {
       {
         title: 'Depth-First Search (DFS)',
         description: 'Stack-driven traversal that dives deep before backtracking.',
-        route: '/graphs/dfs',
-        status: 'coming-soon',
+        route: '/dfs',
+        status: 'live',
         tags: ['graph', 'traversal'],
+        learnMore: {
+          summary:
+            'Depth-first search explores a graph by going deep before backtracking, using a stack to track the path.',
+          keyPoints: [
+            'A stack ensures the most recently discovered nodes are explored first.',
+            'Backtracking reveals the depth-first nature of the traversal.',
+            'Useful for detecting cycles, topological sorting, and pathfinding.',
+          ],
+          operations: [
+            { label: 'Push', detail: 'Add newly discovered neighbors to the stack.' },
+            { label: 'Visit', detail: 'Process nodes as they are popped from the stack.' },
+            {
+              label: 'Backtrack',
+              detail: 'Return to previous node when no more unvisited neighbors.',
+            },
+          ],
+          complexity: [
+            { label: 'Time', detail: 'O(V + E) for vertices and edges.' },
+            { label: 'Space', detail: 'O(V) for the stack and visited set.' },
+          ],
+          references: [
+            {
+              label: 'Depth-first search (Wikipedia)',
+              href: 'https://en.wikipedia.org/wiki/Depth-first_search',
+            },
+          ],
+        },
+        presets: [
+          {
+            id: 'linear',
+            title: 'Linear path',
+            description: 'A simple path to show push/pop sequence.',
+            startNodeLabel: 'A',
+            graph: {
+              nodes: [
+                { id: 'dfs-node-a', label: 'A', x: 80, y: 100 },
+                { id: 'dfs-node-b', label: 'B', x: 220, y: 100 },
+                { id: 'dfs-node-c', label: 'C', x: 360, y: 100 },
+                { id: 'dfs-node-d', label: 'D', x: 500, y: 100 },
+              ],
+              edges: [
+                { id: 'edge-a-b', source: 'dfs-node-a', target: 'dfs-node-b' },
+                { id: 'edge-b-c', source: 'dfs-node-b', target: 'dfs-node-c' },
+                { id: 'edge-c-d', source: 'dfs-node-c', target: 'dfs-node-d' },
+              ],
+            },
+            code: `${dfsFullSource}
+
+export function run(graph) {
+  const startNodeId = graph.nodes[0]?.id ?? '';
+  return traverseDfs(graph, startNodeId).events;
+}`,
+          },
+          {
+            id: 'branching',
+            title: 'Branching tree',
+            description: 'Show how DFS dives deep then backtracks.',
+            startNodeLabel: 'A',
+            graph: {
+              nodes: [
+                { id: 'dfs-node-a', label: 'A', x: 140, y: 40 },
+                { id: 'dfs-node-b', label: 'B', x: 60, y: 140 },
+                { id: 'dfs-node-c', label: 'C', x: 220, y: 140 },
+                { id: 'dfs-node-d', label: 'D', x: 20, y: 240 },
+                { id: 'dfs-node-e', label: 'E', x: 100, y: 240 },
+              ],
+              edges: [
+                { id: 'edge-a-b', source: 'dfs-node-a', target: 'dfs-node-b' },
+                { id: 'edge-a-c', source: 'dfs-node-a', target: 'dfs-node-c' },
+                { id: 'edge-b-d', source: 'dfs-node-b', target: 'dfs-node-d' },
+                { id: 'edge-b-e', source: 'dfs-node-b', target: 'dfs-node-e' },
+              ],
+            },
+            code: `${dfsFullSource}
+
+export function run(graph) {
+  const startNodeId = graph.nodes[0]?.id ?? '';
+  return traverseDfs(graph, startNodeId).events;
+}`,
+          },
+          {
+            id: 'cycle',
+            title: 'Cycle detection',
+            description: 'A small cycle to show visited tracking.',
+            startNodeLabel: '1',
+            graph: {
+              nodes: [
+                { id: 'dfs-node-1', label: '1', x: 120, y: 60 },
+                { id: 'dfs-node-2', label: '2', x: 280, y: 30 },
+                { id: 'dfs-node-3', label: '3', x: 280, y: 150 },
+                { id: 'dfs-node-4', label: '4', x: 440, y: 90 },
+              ],
+              edges: [
+                { id: 'edge-1-2', source: 'dfs-node-1', target: 'dfs-node-2' },
+                { id: 'edge-1-3', source: 'dfs-node-1', target: 'dfs-node-3' },
+                { id: 'edge-2-3', source: 'dfs-node-2', target: 'dfs-node-3' },
+                { id: 'edge-3-4', source: 'dfs-node-3', target: 'dfs-node-4' },
+                { id: 'edge-4-2', source: 'dfs-node-4', target: 'dfs-node-2' },
+              ],
+            },
+            code: `${dfsFullSource}
+
+export function run(graph) {
+  const startNodeId = graph.nodes[0]?.id ?? '';
+  return traverseDfs(graph, startNodeId).events;
+}`,
+          },
+        ],
       },
     ],
   },

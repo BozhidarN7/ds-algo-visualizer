@@ -159,6 +159,74 @@ const visualizerTours: Record<string, VisualizerTourConfig> = {
       },
     ],
   },
+  '/dfs': {
+    storageKey: 'visualizer-onboarding-v1:/dfs',
+    steps: [
+      {
+        element: '[data-tour="visualizer-layout"]',
+        popover: {
+          title: 'DFS workspace',
+          description: 'Drag and resize panels to create your ideal learning layout.',
+          side: 'bottom',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-controls"]',
+        popover: {
+          title: 'Start node',
+          description: 'Set the starting node label to begin the depth-first traversal.',
+          side: 'right',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-playback"]',
+        popover: {
+          title: 'Playback controls',
+          description: 'Adjust speed, then play, step, or reset the animation.',
+          side: 'right',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-canvas"]',
+        popover: {
+          title: 'Graph canvas',
+          description: 'Watch DFS dive deep and backtrack through the graph.',
+          side: 'left',
+          align: 'center',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-learn-more"]',
+        popover: {
+          title: 'Learn more',
+          description: 'Review DFS concepts, operations, and complexity notes.',
+          side: 'top',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-presets"]',
+        popover: {
+          title: 'Preset graphs',
+          description: 'Load curated graphs to explore different structures quickly.',
+          side: 'top',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-code-editor"]',
+        popover: {
+          title: 'Code editor',
+          description: 'Run and tweak preset code to create your own event streams.',
+          side: 'left',
+          align: 'center',
+        },
+      },
+    ],
+  },
 };
 
 export function getVisualizerTour(route: string | null): VisualizerTourConfig | null {

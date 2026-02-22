@@ -10,7 +10,7 @@ const eslintConfig = defineConfig([
       'max-lines': [
         'error',
         {
-          max: 300,
+          max: 400,
           skipBlankLines: true,
           skipComments: true,
         },

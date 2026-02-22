@@ -18,7 +18,7 @@ import { traverseBst } from '@/algorithms/trees/bst';
 import VisualizerLayout from '@/components/VisualizerLayout';
 import { executeBstRunner } from '@/components/BstCodeEditor/utils/runner';
 import { getVisualizerTour } from '@/data/visualizer-onboarding';
-import { buildLayout, depthSpacing, getMaxDepth, horizontalSpacing } from './utils/bst-layout';
+import { buildLayout, depthSpacing, getMaxDepth } from './utils/bst-layout';
 import { compareNumbers, parseInputValue, useEventPlayback } from './utils/bst-helpers';
 import buildBstPanels, { defaultLayout } from './utils/bst-panels';
 

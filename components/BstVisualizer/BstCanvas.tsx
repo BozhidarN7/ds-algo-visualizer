@@ -4,7 +4,6 @@ import { useMemo } from 'react';
 import ReactFlow, { Background, Controls, type Edge, type Node } from 'reactflow';
 import 'reactflow/dist/style.css';
 
-import { Card } from '@/components/ui/card';
 import type { RenderNode } from './utils/bst-layout';
 import { nodeRadius } from './utils/bst-layout';
 
