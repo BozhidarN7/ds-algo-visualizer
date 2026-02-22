@@ -46,6 +46,23 @@
   - Do not use aliases to reach private internals of another module/package—import via its public API.
 - Use loading skeletons when appropriate
 
+### UI
+
+**Ensure every new UI component is modern, visually refined, accessible, and responsive by default.**
+
+- Use contemporary visual patterns: clean typography, generous spacing, rounded corners, subtle elevation, and cohesive color usage aligned with the design system.
+- Prefer reusable design-system primitives (tokens, components, variants) over ad-hoc styles to maintain consistency.
+- Design mobile-first and ensure layouts adapt fluidly across breakpoints (no overflow, clipping, or fixed widths that break on small screens).
+- Meet accessibility fundamentals:
+  - semantic HTML structure and proper landmarks
+  - keyboard navigability and visible focus states
+  - sufficient color contrast (WCAG AA minimum)
+  - labels for inputs and ARIA only when necessary
+- Provide clear interaction states (hover, focus, active, disabled, loading) with subtle, purposeful motion that respects `prefers-reduced-motion`.
+- Avoid outdated or low-quality visuals: default browser styles, cramped spacing, sharp edges, heavy borders, or inconsistent alignment.
+- Ensure components look balanced in isolation and within typical layouts (cards, lists, dialogs, forms).
+- Validate with quick checks: responsive at common widths (320–1440px), keyboard-only navigation, and reduced-motion mode.
+
 ### Animations
 
 **Apply meaningful, non-intrusive animations that enhance clarity and feedback. Respect reduced-motion preferences.**

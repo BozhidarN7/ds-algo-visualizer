@@ -91,7 +91,7 @@ export default function Home() {
   return (
     <div className="bg-background text-foreground">
       <div className="relative overflow-hidden border-b border-border/60">
-        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.24),_transparent_55%)] dark:bg-[radial-gradient(circle_at_top,_rgba(148,163,184,0.15),_transparent_55%)]" />
+        <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(148,163,184,0.24),transparent_55%)] dark:bg-[radial-gradient(circle_at_top,rgba(148,163,184,0.15),transparent_55%)]" />
         <header className="relative mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-6">
           <div className="flex items-center gap-2 text-lg font-semibold">
             <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground text-background">
