@@ -163,7 +163,7 @@ export default function BstVisualizer({ learnMore, presets = [] }: BstVisualizer
     }
 
     const nextTree = createBst<number>();
-    selectedPreset.values.forEach((value) => {
+    (selectedPreset.values ?? []).forEach((value) => {
       insertValue(nextTree, value, compareNumbers);
     });
 

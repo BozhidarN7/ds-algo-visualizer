@@ -1,3 +1,4 @@
+import { bfsFullSource } from './bfs-code';
 import { bstFullSource } from './bst-code';
 
 export type ExploreCatalogEntryStatus = 'live' | 'coming-soon';
@@ -19,7 +20,12 @@ export type ExploreCatalogEntry = {
     id: string;
     title: string;
     description: string;
-    values: number[];
+    values?: number[];
+    graph?: {
+      nodes: Array<{ id: string; label: string; x: number; y: number }>;
+      edges: Array<{ id: string; source: string; target: string }>;
+    };
+    startNodeLabel?: string;
     code: string;
   }>;
 };
@@ -117,9 +123,119 @@ export function run(tree) {
       {
         title: 'Breadth-First Search (BFS)',
         description: 'Level-order exploration of graph nodes with queue-based expansion.',
-        route: '/graphs/bfs',
-        status: 'coming-soon',
+        route: '/bfs',
+        status: 'live',
         tags: ['graph', 'traversal'],
+        learnMore: {
+          summary:
+            'Breadth-first search explores a graph layer by layer, using a queue to keep track of the frontier.',
+          keyPoints: [
+            'A queue ensures the earliest discovered nodes are explored first.',
+            'Visited tracking prevents cycles from looping forever.',
+            'Level-by-level expansion reveals shortest paths in unweighted graphs.',
+          ],
+          operations: [
+            { label: 'Enqueue', detail: 'Add newly discovered neighbors to the queue.' },
+            { label: 'Visit', detail: 'Process nodes in the order they leave the queue.' },
+            { label: 'Explore edges', detail: 'Inspect outgoing edges from each visited node.' },
+          ],
+          complexity: [
+            { label: 'Time', detail: 'O(V + E) for vertices and edges.' },
+            { label: 'Space', detail: 'O(V) for the queue and visited set.' },
+          ],
+          references: [
+            {
+              label: 'Breadth-first search (Wikipedia)',
+              href: 'https://en.wikipedia.org/wiki/Breadth-first_search',
+            },
+          ],
+        },
+        presets: [
+          {
+            id: 'layered',
+            title: 'Layered city map',
+            description: 'A layered graph that highlights BFS level expansion.',
+            startNodeLabel: 'A',
+            graph: {
+              nodes: [
+                { id: 'bfs-node-a', label: 'A', x: 80, y: 80 },
+                { id: 'bfs-node-b', label: 'B', x: 260, y: 40 },
+                { id: 'bfs-node-c', label: 'C', x: 260, y: 140 },
+                { id: 'bfs-node-d', label: 'D', x: 440, y: 20 },
+                { id: 'bfs-node-e', label: 'E', x: 440, y: 100 },
+                { id: 'bfs-node-f', label: 'F', x: 440, y: 180 },
+              ],
+              edges: [
+                { id: 'edge-a-b', source: 'bfs-node-a', target: 'bfs-node-b' },
+                { id: 'edge-a-c', source: 'bfs-node-a', target: 'bfs-node-c' },
+                { id: 'edge-b-d', source: 'bfs-node-b', target: 'bfs-node-d' },
+                { id: 'edge-b-e', source: 'bfs-node-b', target: 'bfs-node-e' },
+                { id: 'edge-c-e', source: 'bfs-node-c', target: 'bfs-node-e' },
+                { id: 'edge-c-f', source: 'bfs-node-c', target: 'bfs-node-f' },
+              ],
+            },
+            code: `${bfsFullSource}
+
+export function run(graph) {
+  const startNodeId = graph.nodes[0]?.id ?? '';
+  return traverseBfs(graph, startNodeId).events;
+}`,
+          },
+          {
+            id: 'loop',
+            title: 'Looped neighborhood',
+            description: 'A small loop to show visited tracking in action.',
+            startNodeLabel: '1',
+            graph: {
+              nodes: [
+                { id: 'bfs-node-1', label: '1', x: 120, y: 60 },
+                { id: 'bfs-node-2', label: '2', x: 280, y: 30 },
+                { id: 'bfs-node-3', label: '3', x: 280, y: 150 },
+                { id: 'bfs-node-4', label: '4', x: 440, y: 90 },
+              ],
+              edges: [
+                { id: 'edge-1-2', source: 'bfs-node-1', target: 'bfs-node-2' },
+                { id: 'edge-1-3', source: 'bfs-node-1', target: 'bfs-node-3' },
+                { id: 'edge-2-3', source: 'bfs-node-2', target: 'bfs-node-3' },
+                { id: 'edge-3-4', source: 'bfs-node-3', target: 'bfs-node-4' },
+                { id: 'edge-4-2', source: 'bfs-node-4', target: 'bfs-node-2' },
+              ],
+            },
+            code: `${bfsFullSource}
+
+export function run(graph) {
+  const startNodeId = graph.nodes[0]?.id ?? '';
+  return traverseBfs(graph, startNodeId).events;
+}`,
+          },
+          {
+            id: 'hub',
+            title: 'Hub and spokes',
+            description: 'A central hub fans out to multiple nodes in one wave.',
+            startNodeLabel: 'H',
+            graph: {
+              nodes: [
+                { id: 'bfs-node-h', label: 'H', x: 140, y: 100 },
+                { id: 'bfs-node-a', label: 'A', x: 320, y: 20 },
+                { id: 'bfs-node-b', label: 'B', x: 320, y: 80 },
+                { id: 'bfs-node-c', label: 'C', x: 320, y: 140 },
+                { id: 'bfs-node-d', label: 'D', x: 320, y: 200 },
+              ],
+              edges: [
+                { id: 'edge-h-a', source: 'bfs-node-h', target: 'bfs-node-a' },
+                { id: 'edge-h-b', source: 'bfs-node-h', target: 'bfs-node-b' },
+                { id: 'edge-h-c', source: 'bfs-node-h', target: 'bfs-node-c' },
+                { id: 'edge-h-d', source: 'bfs-node-h', target: 'bfs-node-d' },
+              ],
+            },
+            code: `${bfsFullSource}
+
+export function run(graph) {
+  const startNodeId = graph.nodes[0]?.id ?? '';
+  return traverseBfs(graph, startNodeId).events;
+}`,
+          },
+        ],
       },
       {
         title: 'Depth-First Search (DFS)',
