@@ -1,6 +1,7 @@
 import { bfsFullSource } from './bfs-code';
 import { bstFullSource } from './bst-code';
 import { dfsFullSource } from './dfs-code';
+import { mergeSortFullSource } from './merge-sort-code';
 
 export type ExploreCatalogEntryStatus = 'live' | 'coming-soon';
 
@@ -363,8 +364,83 @@ export function run(graph) {
         title: 'Merge Sort',
         description: 'Divide, conquer, and merge with visual subarray tracking.',
         route: '/sorting/merge-sort',
-        status: 'coming-soon',
+        status: 'live',
         tags: ['sorting'],
+        learnMore: {
+          summary:
+            'Merge sort divides the array into halves, recursively sorts them, and merges the sorted halves back together.',
+          keyPoints: [
+            'Divides the array into halves until single elements remain.',
+            'Recursively sorts each half, then merges them back together.',
+            'The merge step compares elements from both halves and places the smaller one first.',
+          ],
+          operations: [
+            { label: 'Split', detail: 'Divide array into two halves at the midpoint.' },
+            { label: 'Recurse', detail: 'Sort each half recursively until single elements.' },
+            { label: 'Merge', detail: 'Combine sorted halves by comparing elements.' },
+          ],
+          complexity: [
+            { label: 'Time', detail: 'O(n log n) - always, regardless of input.' },
+            { label: 'Space', detail: 'O(n) - needs temporary arrays for merging.' },
+            { label: 'Stable', detail: 'Yes - equal elements maintain their relative order.' },
+          ],
+          references: [
+            {
+              label: 'Merge sort (Wikipedia)',
+              href: 'https://en.wikipedia.org/wiki/Merge_sort',
+            },
+          ],
+        },
+        presets: [
+          {
+            id: 'small',
+            title: 'Small array',
+            description: 'A simple 5-element array.',
+            values: [5, 3, 8, 1, 2],
+            code: `${mergeSortFullSource}
+
+export function run(array) {
+  const result = mergeSort(array);
+  return result.events;
+}`,
+          },
+          {
+            id: 'medium',
+            title: 'Medium array',
+            description: 'An 8-element array for more complex sorting.',
+            values: [12, 7, 18, 5, 15, 1, 3, 9],
+            code: `${mergeSortFullSource}
+
+export function run(array) {
+  const result = mergeSort(array);
+  return result.events;
+}`,
+          },
+          {
+            id: 'reversed',
+            title: 'Reversed array',
+            description: 'Worst-case scenario - completely reversed.',
+            values: [9, 7, 5, 3, 1],
+            code: `${mergeSortFullSource}
+
+export function run(array) {
+  const result = mergeSort(array);
+  return result.events;
+}`,
+          },
+          {
+            id: 'nearly-sorted',
+            title: 'Nearly sorted',
+            description: 'Only a few elements are out of place.',
+            values: [1, 3, 2, 5, 4, 7, 6, 9, 8],
+            code: `${mergeSortFullSource}
+
+export function run(array) {
+  const result = mergeSort(array);
+  return result.events;
+}`,
+          },
+        ],
       },
       {
         title: 'Quick Sort',
