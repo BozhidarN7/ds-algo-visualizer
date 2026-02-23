@@ -227,6 +227,74 @@ const visualizerTours: Record<string, VisualizerTourConfig> = {
       },
     ],
   },
+  '/sorting/merge-sort': {
+    storageKey: 'visualizer-onboarding-v1:/sorting/merge-sort',
+    steps: [
+      {
+        element: '[data-tour="visualizer-layout"]',
+        popover: {
+          title: 'Merge Sort workspace',
+          description: 'Drag and resize panels to create your ideal learning layout.',
+          side: 'bottom',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-array-input"]',
+        popover: {
+          title: 'Array input',
+          description: 'Enter numbers or generate a random array to visualize merge sort.',
+          side: 'right',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-playback"]',
+        popover: {
+          title: 'Playback controls',
+          description: 'Adjust speed, then play, step, or reset the animation.',
+          side: 'right',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-canvas"]',
+        popover: {
+          title: 'Array canvas',
+          description: 'Watch the divide-and-conquer algorithm split, sort, and merge arrays.',
+          side: 'left',
+          align: 'center',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-learn-more"]',
+        popover: {
+          title: 'Learn more',
+          description: 'Review merge sort concepts, operations, and complexity notes.',
+          side: 'top',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-presets"]',
+        popover: {
+          title: 'Preset arrays',
+          description: 'Load curated arrays to explore different sorting scenarios.',
+          side: 'top',
+          align: 'start',
+        },
+      },
+      {
+        element: '[data-tour="visualizer-code-editor"]',
+        popover: {
+          title: 'Code editor',
+          description: 'Run and tweak preset code to create your own event streams.',
+          side: 'left',
+          align: 'center',
+        },
+      },
+    ],
+  },
 };
 
 export function getVisualizerTour(route: string | null): VisualizerTourConfig | null {

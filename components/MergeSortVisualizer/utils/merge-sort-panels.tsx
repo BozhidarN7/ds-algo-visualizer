@@ -85,6 +85,7 @@ export default function buildMergeSortPanels(props: PanelBuilderProps) {
         {
           id: 'array-input',
           title: 'Array input',
+          dataTour: 'visualizer-array-input',
           fields: [
             {
               type: 'text',
