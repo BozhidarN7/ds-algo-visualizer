@@ -1,24 +1,24 @@
-import React from 'react';
-import { VisualizerHelpPanel, type HelpControlItem, type HelpShortcutItem } from '@/components/VisualizerHelpPanel';
+import * as React from 'react';
+import { VisualizerHelpPanel, type VisualizerHelpPanelProps } from '@/components/VisualizerHelpPanel';
 
-export type VisualizerLayoutProps = {
+type VisualizerLayoutProps = {
   title: string;
   description: string;
-  controls: HelpControlItem[];
-  shortcuts?: HelpShortcutItem[];
+  help?: VisualizerHelpPanelProps;
   children: React.ReactNode;
 };
 
-export function VisualizerLayout({ title, description, controls, shortcuts, children }: VisualizerLayoutProps) {
+export function VisualizerLayout({ title, description, help, children }: VisualizerLayoutProps) {
   return (
-    <div className="grid gap-6 lg:grid-cols-[minmax(0,1fr)_320px]">
-      <div className="min-w-0">{children}</div>
-      <VisualizerHelpPanel
-        title={title}
-        description={description}
-        controls={controls}
-        shortcuts={shortcuts}
-      />
+    <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 md:px-6">
+      <header className="space-y-2">
+        <h1 className="text-2xl font-bold tracking-tight">{title}</h1>
+        <p className="max-w-3xl text-sm leading-6 text-muted-foreground">{description}</p>
+      </header>
+
+      {help ? <VisualizerHelpPanel {...help} /> : null}
+
+      <div className="min-h-0">{children}</div>
     </div>
   );
 }

@@ -1,11 +1,14 @@
-import React from 'react';
+'use client';
 
-export type HelpControlItem = {
+import * as React from 'react';
+import { Card, CardContent, CardHeader, CardTitle } from '@/components/ui/card';
+
+type HelpItem = {
   label: string;
   description: string;
 };
 
-export type HelpShortcutItem = {
+type ShortcutItem = {
   keys: string;
   description: string;
 };
@@ -13,56 +16,44 @@ export type HelpShortcutItem = {
 export type VisualizerHelpPanelProps = {
   title: string;
   description: string;
-  controls: HelpControlItem[];
-  shortcuts?: HelpShortcutItem[];
+  controls: HelpItem[];
+  shortcuts: ShortcutItem[];
 };
 
-export function VisualizerHelpPanel({
-  title,
-  description,
-  controls,
-  shortcuts = [],
-}: VisualizerHelpPanelProps) {
+export function VisualizerHelpPanel({ title, description, controls, shortcuts }: VisualizerHelpPanelProps) {
   return (
-    <aside className="rounded-lg border border-slate-200 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-950">
-      <div className="mb-3">
-        <h2 className="text-sm font-semibold text-slate-900 dark:text-slate-100">{title}</h2>
-        <p className="mt-1 text-sm leading-6 text-slate-600 dark:text-slate-300">{description}</p>
-      </div>
-
-      <div className="space-y-4">
-        <section>
-          <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-            Controls
-          </h3>
-          <ul className="mt-2 space-y-2">
+    <Card className="border-border/60 bg-background/80 shadow-sm">
+      <CardHeader className="space-y-2 pb-3">
+        <CardTitle className="text-base font-semibold">{title}</CardTitle>
+        <p className="text-sm leading-6 text-muted-foreground">{description}</p>
+      </CardHeader>
+      <CardContent className="space-y-4 text-sm">
+        <section aria-label="controls" className="space-y-2">
+          <h3 className="font-medium">Controls</h3>
+          <ul className="space-y-2">
             {controls.map((control) => (
-              <li key={control.label} className="text-sm text-slate-700 dark:text-slate-200">
-                <span className="font-medium text-slate-900 dark:text-slate-100">{control.label}:</span>{' '}
-                {control.description}
+              <li key={control.label} className="flex items-start gap-2 leading-6">
+                <span className="min-w-24 shrink-0 font-medium">{control.label}:</span>
+                <span className="text-muted-foreground">{control.description}</span>
               </li>
             ))}
           </ul>
         </section>
 
-        {shortcuts.length > 0 && (
-          <section>
-            <h3 className="text-xs font-semibold uppercase tracking-wide text-slate-500 dark:text-slate-400">
-              Keyboard shortcuts
-            </h3>
-            <ul className="mt-2 space-y-2">
-              {shortcuts.map((shortcut) => (
-                <li key={shortcut.keys} className="flex items-start gap-2 text-sm text-slate-700 dark:text-slate-200">
-                  <kbd className="min-w-16 rounded border border-slate-300 bg-slate-100 px-2 py-0.5 font-mono text-xs text-slate-800 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200">
-                    {shortcut.keys}
-                  </kbd>
-                  <span>{shortcut.description}</span>
-                </li>
-              ))}
-            </ul>
-          </section>
-        )}
-      </div>
-    </aside>
+        <section aria-label="keyboard shortcuts" className="space-y-2">
+          <h3 className="font-medium">Keyboard shortcuts</h3>
+          <ul className="space-y-2">
+            {shortcuts.map((shortcut) => (
+              <li key={shortcut.keys} className="flex items-start gap-2 leading-6">
+                <kbd className="min-w-20 shrink-0 rounded border bg-muted px-2 py-0.5 text-center text-xs font-semibold uppercase tracking-wide">
+                  {shortcut.keys}
+                </kbd>
+                <span className="text-muted-foreground">{shortcut.description}</span>
+              </li>
+            ))}
+          </ul>
+        </section>
+      </CardContent>
+    </Card>
   );
 }

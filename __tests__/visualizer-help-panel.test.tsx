@@ -23,9 +23,35 @@ describe('VisualizerHelpPanel', () => {
     expect(
       screen.getByText('This visualization shows how values are inserted and traversed in a binary search tree.'),
     ).toBeInTheDocument();
-    expect(screen.getByText(/Play:/)).toBeInTheDocument();
-    expect(screen.getByText(/Reset:/)).toBeInTheDocument();
+    expect(screen.getByText('Play')).toBeInTheDocument();
+    expect(screen.getByText('Reset')).toBeInTheDocument();
     expect(screen.getByText('Space')).toBeInTheDocument();
     expect(screen.getByText('R')).toBeInTheDocument();
+  });
+
+  it('shows the help content for a traversal visualizer', () => {
+    render(
+      <VisualizerHelpPanel
+        title="BFS Visualizer Help"
+        description="This visualization highlights the breadth-first traversal order across the tree level by level."
+        controls={[
+          { label: 'Step forward', description: 'Advance to the next traversal state.' },
+          { label: 'Step backward', description: 'Go back to the previous state.' },
+        ]}
+        shortcuts={[
+          { keys: '→', description: 'Step forward one state.' },
+          { keys: '←', description: 'Step backward one state.' },
+        ]}
+      />,
+    );
+
+    expect(screen.getByText('BFS Visualizer Help')).toBeInTheDocument();
+    expect(
+      screen.getByText('This visualization highlights the breadth-first traversal order across the tree level by level.'),
+    ).toBeInTheDocument();
+    expect(screen.getByText('Step forward')).toBeInTheDocument();
+    expect(screen.getByText('Step backward')).toBeInTheDocument();
+    expect(screen.getByText('→')).toBeInTheDocument();
+    expect(screen.getByText('←')).toBeInTheDocument();
   });
 });
