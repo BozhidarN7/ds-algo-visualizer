@@ -1,35 +1,29 @@
-# Data Structures & Algorithms Visualizer
+# ds-algo-visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
+A Next.js-based data structures and algorithms visualizer built with React, TypeScript, and modern UI tooling.
 
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
+## Getting started
 
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
-
-
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
-
-## Features
-
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
-
-## Getting Started
+Install dependencies and run the app locally:
 
 ```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Available scripts
 
-## Available Visualizers
+- `npm run dev` — start the development server
+- `npm run build` — build the production app
+- `npm start` — run the production server
+- `npm run lint` — run ESLint
+- `npm test` — run the test suite with Vitest
+- `npm run typecheck` — run the TypeScript compiler without emitting files
 
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
+## Documentation
 
-Visit `/explore` to see all available visualizers.
+- [Visualization data flow](docs/visualization-data-flow.md) — overview of how algorithm input moves through helper functions into renderable nodes, edges, and view state
+
+## Project overview
+
+This repository focuses on interactive visualizations for algorithms such as BFS, DFS, merge sort, and BST operations. The code is organized so that algorithm logic, data transformation, and rendering responsibilities stay separated where possible.
