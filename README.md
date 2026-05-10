@@ -1,20 +1,16 @@
-# Data Structures & Algorithms Visualizer
-
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
-
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
-
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
+# DS Algo Visualizer
 
 An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
 
+![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
+
 ## Features
 
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
+- **Interactive Visualizations** - Step through algorithms at your own pace
+- **Code Editor** - Explore and modify algorithm implementations
+- **Onboarding Tours** - Guided introductions to each visualizer
+- **Theme Support** - Light and dark mode support
+- **Responsive Layout** - Works across desktop and mobile screens
 
 ## Getting Started
 
@@ -27,10 +23,12 @@ Open [http://localhost:3000](http://localhost:3000) in your browser.
 
 ## Available Visualizers
 
-- **BST** - Binary Search Tree visualization
+- **BST** - Binary Search Tree operations and traversal
 - **BFS** - Breadth-First Search traversal
 - **DFS** - Depth-First Search traversal
 - **Merge Sort** - Sorting algorithm visualization
+
+Visit `/explore` to see all available visualizers.
 
 ## Linting
 
@@ -65,4 +63,4 @@ npm test
 
 ## Contributing
 
-Please keep changes focused and prefer small, reviewable updates. Run linting and tests before submitting changes.
+Please keep changes focused and prefer small, reviewable updates. Run lint and tests before opening a PR.

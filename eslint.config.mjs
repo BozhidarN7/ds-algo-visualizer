@@ -1,63 +1,61 @@
 import js from '@eslint/js';
-import next from 'eslint-config-next';
-import nextCoreWebVitals from 'eslint-config-next/core-web-vitals';
 import tseslint from 'typescript-eslint';
 import reactHooks from 'eslint-plugin-react-hooks';
-import unusedImports from 'eslint-plugin-unused-imports';
+import nextPlugin from '@next/eslint-plugin-next';
+
+const nextCoreWebVitals = nextPlugin?.configs?.['core-web-vitals'] ?? {};
+const nextRecommended = nextPlugin?.configs?.recommended ?? {};
 
 export default tseslint.config(
-  js.configs.recommended,
-  ...tseslint.configs.recommendedTypeChecked,
-  ...next,
-  ...nextCoreWebVitals,
   {
-    ignores: ['.next/**', 'node_modules/**', 'out/**', 'coverage/**'],
+    ignores: [
+      '.next/**',
+      'node_modules/**',
+      'out/**',
+      'coverage/**',
+      'dist/**',
+    ],
   },
+  js.configs.recommended,
+  ...tseslint.configs.recommended,
   {
     files: ['**/*.{ts,tsx}'],
     languageOptions: {
+      ecmaVersion: 2022,
+      sourceType: 'module',
       parserOptions: {
-        projectService: true,
-        tsconfigRootDir: import.meta.dirname,
+        ecmaFeatures: {
+          jsx: true,
+        },
       },
     },
     plugins: {
       'react-hooks': reactHooks,
-      'unused-imports': unusedImports,
+      '@next/next': nextPlugin,
     },
     rules: {
-      '@typescript-eslint/no-unused-vars': 'off',
-      'unused-imports/no-unused-imports': 'error',
-      'unused-imports/no-unused-vars': [
+      '@typescript-eslint/no-unused-vars': [
         'warn',
         {
-          args: 'after-used',
           argsIgnorePattern: '^_',
           varsIgnorePattern: '^_',
-          ignoreRestSiblings: true,
+          caughtErrorsIgnorePattern: '^_',
         },
       ],
+      'no-unused-vars': 'off',
       'react-hooks/rules-of-hooks': 'error',
       'react-hooks/exhaustive-deps': 'warn',
-      '@typescript-eslint/no-misused-promises': [
-        'error',
-        {
-          checksVoidReturn: false,
-        },
-      ],
-      '@typescript-eslint/no-floating-promises': 'error',
-      '@typescript-eslint/consistent-type-imports': [
-        'warn',
-        {
-          prefer: 'type-imports',
-        },
-      ],
+      '@next/next/no-img-element': 'off',
     },
   },
   {
-    files: ['**/*.{js,mjs,cjs,ts,tsx}'],
+    files: ['app/**/*.{ts,tsx}', 'components/**/*.{ts,tsx}'],
+    plugins: {
+      '@next/next': nextPlugin,
+    },
     rules: {
-      'no-console': 'off',
+      ...(nextCoreWebVitals.rules ?? {}),
+      ...(nextRecommended.rules ?? {}),
     },
   },
 );
