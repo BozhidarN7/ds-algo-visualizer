@@ -1,35 +1,28 @@
-# Data Structures & Algorithms Visualizer
+# ds-algo-visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
+A Next.js-based data structures and algorithms visualizer with interactive canvases, code editors, onboarding flows, and reusable UI panels.
 
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
-
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
-
-
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
-
-## Features
-
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
-
-## Getting Started
+## Development
 
 ```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Checks
 
-## Available Visualizers
+- `npm run lint` runs ESLint with a focused React/TypeScript rule set.
+- The lint setup catches unused imports/variables, warns on unsafe or incomplete React hook dependencies, and keeps common UI mistakes visible early.
+- `npm run typecheck` runs TypeScript checks.
+- `npm test` runs the Vitest suite.
 
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
+## Notes on linting
 
-Visit `/explore` to see all available visualizers.
+The ESLint configuration is intentionally conservative for the frontend codebase:
+
+- unused imports are treated as errors
+- unused variables are reported with support for `_`-prefixed intentional placeholders
+- React hook rules are enabled to catch invalid hook usage and missing dependencies
+- a small TypeScript-aware rule set is enabled to keep feedback useful without being overly strict
+
+These checks are meant to improve contributor feedback during development without changing runtime behavior.
