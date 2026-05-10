@@ -15,20 +15,25 @@ describe('visualizer source data', () => {
   it('exposes BFS code with the expected educational structure', () => {
     expect(Array.isArray(bfsCode)).toBe(true);
     expect(bfsCode.length).toBeGreaterThan(0);
-    expect(bfsCode.join('\n')).toContain('queue');
-    expect(bfsCode.join('\n')).toContain('visited');
+
+    const source = bfsCode.join('\n');
+    expect(source).toContain('queue');
+    expect(source).toContain('visited');
   });
 
   it('exposes DFS code with the expected educational structure', () => {
     expect(Array.isArray(dfsCode)).toBe(true);
     expect(dfsCode.length).toBeGreaterThan(0);
-    expect(dfsCode.join('\n')).toContain('visited');
-    expect(dfsCode.join('\n')).toContain('stack');
+
+    const source = dfsCode.join('\n');
+    expect(source).toContain('visited');
+    expect(source).toContain('stack');
   });
 
   it('exposes merge sort code with recursive splitting and merging concepts', () => {
     expect(Array.isArray(mergeSortCode)).toBe(true);
     expect(mergeSortCode.length).toBeGreaterThan(0);
+
     const source = mergeSortCode.join('\n');
     expect(source).toContain('merge');
     expect(source).toContain('mid');
@@ -37,6 +42,7 @@ describe('visualizer source data', () => {
   it('exposes BST code with insert/search behavior', () => {
     expect(Array.isArray(bstCode)).toBe(true);
     expect(bstCode.length).toBeGreaterThan(0);
+
     const source = bstCode.join('\n');
     expect(source).toContain('insert');
     expect(source).toContain('search');
