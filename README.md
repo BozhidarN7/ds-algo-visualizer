@@ -1,35 +1,61 @@
-# Data Structures & Algorithms Visualizer
+# ds-algo-visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
+A modern interactive visualization playground for learning and exploring data structures and algorithms. Built with **Next.js**, **React**, and **TypeScript**.
 
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
+## Overview
 
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
+This app includes interactive visualizers for:
 
+- Binary Search Trees (BST)
+- Breadth-First Search (BFS)
+- Depth-First Search (DFS)
+- Merge Sort
 
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
+It also includes code editors, onboarding content, a visualizer catalog, and a responsive UI designed for experimentation and learning.
 
-## Features
+## Architecture guide
 
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
+If you're looking for a deeper explanation of how the visualizers work internally, start with:
 
-## Getting Started
+- [`docs/algorithm-visualizer-architecture.md`](docs/algorithm-visualizer-architecture.md)
+
+That guide explains the end-to-end data flow from input parsing through algorithm step generation and UI rendering.
+
+## Getting started
+
+Install dependencies and run the development server:
 
 ```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Available scripts
 
-## Available Visualizers
+- `npm run dev` - start the development server
+- `npm run build` - create a production build
+- `npm run start` - start the production server
+- `npm run lint` - run ESLint
+- `npm run typecheck` - run TypeScript type checking
+- `npm run test` - run the test suite
 
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
+## Project structure
 
-Visit `/explore` to see all available visualizers.
+- `app/` - Next.js app routes and global layout/styles
+- `components/` - visualizer components and shared UI
+- `data/` - sample code snippets and onboarding/catalog content
+- `docs/` - project documentation
+- `plans/` - implementation planning notes
+- `__tests__/` - automated tests
+
+## Tests
+
+The repository uses **Vitest** for unit and integration tests.
+
+```bash
+npm run test
+```
+
+## Notes
+
+This repository also contains agent-oriented documentation under `.agents/`, but the main app code lives in the directories listed above.
