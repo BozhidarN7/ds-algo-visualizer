@@ -1,35 +1,28 @@
-# Data Structures & Algorithms Visualizer
+# ds-algo-visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
+A Next.js + React + TypeScript application for visualizing data structures and algorithms.
 
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
+## Highlights
 
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
+- Interactive visualizers for BST, BFS, DFS, and Merge Sort.
+- Preset demo datasets to help new users start with meaningful examples quickly.
+- Built with Next.js, React, TypeScript, and modern UI primitives.
 
-
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
-
-## Features
-
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
-
-## Getting Started
+## Getting started
 
 ```bash
+npm install
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+## Scripts
 
-## Available Visualizers
+- `npm run dev` - start the development server
+- `npm run build` - create a production build
+- `npm test` - run the test suite
+- `npm run lint` - run ESLint
+- `npm run typecheck` - run TypeScript checks
 
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
+## Visualizer presets
 
-Visit `/explore` to see all available visualizers.
+Each algorithm visualizer includes a small set of built-in presets near the input field. You can click a preset such as **Balanced Tree**, **Small Graph**, or **Nearly Sorted Array** to load example data, then continue editing the values manually if needed.
