@@ -1,35 +1,13 @@
-# Data Structures & Algorithms Visualizer
+# DS/Algo Visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
+A Next.js + React app for learning data structures and algorithms through interactive visualizations, code walkthroughs, and guided demos.
 
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
+## Demo fixtures
 
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
+The app now includes reusable demo fixtures under `data/demo-fixtures.ts` for core visualizations such as stack, queue, linked list, and tree traversal examples. These fixtures provide:
 
+- canonical step sequences
+- step labels and annotations
+- predictable replayable states for demos
 
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
-
-## Features
-
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
-
-## Getting Started
-
-```bash
-npm run dev
-```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Available Visualizers
-
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
-
-Visit `/explore` to see all available visualizers.
+When adding a new visualization demo, prefer extending the shared fixture format instead of hand-crafting ad hoc step data in the component.
