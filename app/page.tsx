@@ -1,12 +1,33 @@
-import HomePreview from '@/components/HomePreview';
-import VisualizerLayout from '@/components/VisualizerLayout';
+import { useEffect, useMemo, useState } from 'react';
 
-export default function Home() {
+import VisualizerLayout from '@/components/VisualizerLayout';
+import { createGettingStartedWalkthrough } from '@/data/visualizer-onboarding';
+
+export default function Home({
+  openGettingStartedWalkthrough,
+}: {
+  openGettingStartedWalkthrough?: () => void;
+}) {
+  const [hasSeenWalkthrough, setHasSeenWalkthrough] = useState(false);
+
+  const walkthrough = useMemo(() => createGettingStartedWalkthrough(), []);
+
+  useEffect(() => {
+    const key = 'ds-algo-visualizer-walkthrough-seen';
+    const seen = window.localStorage.getItem(key) === 'true';
+    setHasSeenWalkthrough(seen);
+
+    if (!seen) {
+      openGettingStartedWalkthrough?.();
+      window.localStorage.setItem(key, 'true');
+    }
+  }, [openGettingStartedWalkthrough]);
+
   return (
-    <VisualizerLayout title="DS Algo Visualizer" subtitle="Explore algorithms interactively and learn step by step.">
-      <div data-onboarding="algorithm-selector">
-        <HomePreview />
-      </div>
-    </VisualizerLayout>
+    <VisualizerLayout
+      walkthrough={walkthrough}
+      onRequestWalkthrough={openGettingStartedWalkthrough}
+      hasSeenWalkthrough={hasSeenWalkthrough}
+    />
   );
 }
