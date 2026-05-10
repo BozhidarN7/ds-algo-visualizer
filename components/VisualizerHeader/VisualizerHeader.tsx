@@ -1,31 +1,35 @@
-import Link from 'next/link';
+"use client";
 
-import ThemeToggle from '@/components/ThemeToggle';
+import { HelpCircle } from 'lucide-react';
 import { Button } from '@/components/ui/button';
+import ThemeToggle from '@/components/ThemeToggle';
 
 type VisualizerHeaderProps = {
   title: string;
+  subtitle?: string;
+  onOpenOnboarding?: () => void;
 };
 
-export default function VisualizerHeader({ title }: VisualizerHeaderProps) {
+export default function VisualizerHeader({ title, subtitle, onOpenOnboarding }: VisualizerHeaderProps) {
   return (
-    <header className="border-b border-border/70 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-3 text-lg font-semibold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground text-background">
-            AV
-          </span>
-          <span>{title}</span>
-        </div>
-        <nav className="flex items-center gap-3">
-          <ThemeToggle />
-          <Button variant="outline" asChild>
-            <Link href="/">Home</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/explore">Back to Explore</Link>
-          </Button>
-        </nav>
+    <header className="flex items-center justify-between gap-4 border-b bg-background/80 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/60">
+      <div className="min-w-0">
+        <h1 className="truncate text-lg font-semibold">{title}</h1>
+        {subtitle ? <p className="truncate text-sm text-muted-foreground">{subtitle}</p> : null}
+      </div>
+
+      <div className="flex items-center gap-2">
+        <Button
+          type="button"
+          variant="outline"
+          size="sm"
+          onClick={onOpenOnboarding}
+          aria-label="Open getting started walkthrough"
+        >
+          <HelpCircle className="mr-2 h-4 w-4" />
+          Help
+        </Button>
+        <ThemeToggle />
       </div>
     </header>
   );
