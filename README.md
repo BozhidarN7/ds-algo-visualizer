@@ -1,35 +1,35 @@
-# Data Structures & Algorithms Visualizer
+# ds-algo-visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
-
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
-
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
-
-
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
+A Next.js + React + TypeScript app for visualizing data structures and algorithms.
 
 ## Features
 
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
+- Breadth-first search, depth-first search, and sorting visualizers
+- Responsive visualizer layout
+- Interactive code editors and onboarding content
+- Theme toggle and explore catalog
+- Built-in demo presets for quick-start visualization
 
-## Getting Started
+## Quick start
+
+1. Install dependencies:
+
+   ```bash
+   npm install
+   ```
+
+2. Run the development server:
+
+   ```bash
+   npm run dev
+   ```
+
+3. Open the app and use the preset dropdown in the BFS/DFS visualizer header to load a sample scenario instantly.
+
+## Testing
+
+Run the test suite with:
 
 ```bash
-npm run dev
+npm test
 ```
-
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-## Available Visualizers
-
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
-
-Visit `/explore` to see all available visualizers.

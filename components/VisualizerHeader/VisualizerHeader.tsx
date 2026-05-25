@@ -1,32 +1,70 @@
-import Link from 'next/link';
+'use client';
 
-import ThemeToggle from '@/components/ThemeToggle';
+import * as React from 'react';
+
 import { Button } from '@/components/ui/button';
+import {
+  Select,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+} from '@/components/ui/select';
+import type { VisualizerPreset } from '@/data/visualizer-presets';
 
-type VisualizerHeaderProps = {
+interface VisualizerHeaderProps {
   title: string;
-};
+  subtitle?: string;
+  presets?: VisualizerPreset[];
+  selectedPresetId?: string;
+  onPresetChange?: (presetId: string) => void;
+  actionLabel?: string;
+  onActionClick?: () => void;
+}
 
-export default function VisualizerHeader({ title }: VisualizerHeaderProps) {
+export function VisualizerHeader({
+  title,
+  subtitle,
+  presets = [],
+  selectedPresetId,
+  onPresetChange,
+  actionLabel,
+  onActionClick,
+}: VisualizerHeaderProps) {
   return (
-    <header className="border-b border-border/70 bg-background/90 backdrop-blur">
-      <div className="mx-auto flex w-full max-w-6xl items-center justify-between px-6 py-4">
-        <div className="flex items-center gap-3 text-lg font-semibold">
-          <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-foreground text-background">
-            AV
-          </span>
-          <span>{title}</span>
-        </div>
-        <nav className="flex items-center gap-3">
-          <ThemeToggle />
-          <Button variant="outline" asChild>
-            <Link href="/">Home</Link>
-          </Button>
-          <Button asChild>
-            <Link href="/explore">Back to Explore</Link>
-          </Button>
-        </nav>
+    <div className="flex flex-col gap-4 border-b border-border/60 px-4 py-4 md:flex-row md:items-end md:justify-between">
+      <div className="space-y-1">
+        <h1 className="text-2xl font-semibold tracking-tight">{title}</h1>
+        {subtitle ? <p className="text-sm text-muted-foreground">{subtitle}</p> : null}
       </div>
-    </header>
+
+      <div className="flex flex-col gap-3 md:flex-row md:items-center">
+        {presets.length > 0 && onPresetChange ? (
+          <div className="min-w-[220px] space-y-1">
+            <label className="text-xs font-medium uppercase tracking-wide text-muted-foreground">
+              Presets
+            </label>
+            <Select value={selectedPresetId} onValueChange={onPresetChange}>
+              <SelectTrigger aria-label="Select a visualizer preset">
+                <SelectValue placeholder="Choose a preset" />
+              </SelectTrigger>
+              <SelectContent>
+                {presets.map((preset) => (
+                  <SelectItem key={preset.id} value={preset.id}>
+                    {preset.name}
+                  </SelectItem>
+                ))}
+              </SelectContent>
+            </Select>
+          </div>
+        ) : null}
+
+        {actionLabel && onActionClick ? (
+          <Button variant="outline" onClick={onActionClick}>
+            {actionLabel}
+          </Button>
+        ) : null}
+      </div>
+    </div>
   );
 }

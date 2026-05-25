@@ -1,1 +1,1 @@
-export { default } from './VisualizerHeader';
+export * from './VisualizerHeader';

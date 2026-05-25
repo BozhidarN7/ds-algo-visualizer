@@ -1,1 +1,1 @@
-export { default } from './DfsVisualizer';
+export * from './DfsVisualizer';
