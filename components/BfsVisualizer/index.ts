@@ -1,1 +1,1 @@
-export { default } from './BfsVisualizer';
+export * from './BfsVisualizer';
