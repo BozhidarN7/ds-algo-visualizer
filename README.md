@@ -1,35 +1,97 @@
-# Data Structures & Algorithms Visualizer
+# ds-algo-visualizer
 
-**Live Demo**: [https://ds-algo-visualizer-self.vercel.app/](https://ds-algo-visualizer-self.vercel.app/)
+A Next.js + React TypeScript web app for visualizing data structures and algorithms.
 
-![ezgif-6b6529b2d416071b](https://github.com/user-attachments/assets/d545ea15-c386-4a32-aaad-a6d16cb13adb)
+## Overview
 
-![ezgif-60a930f9266e75ce](https://github.com/user-attachments/assets/d1403ddc-6f5f-4d3c-9737-2531175036aa)
+This project provides interactive visualizations for common algorithms and data structures. It is built with:
 
+- Next.js
+- React 19
+- TypeScript
+- Vitest for tests
+- ESLint for linting
 
-An interactive educational platform for learning and visualizing data structures and algorithms. Built with Next.js, it features interactive visualizers for various algorithms including Binary Search Trees, BFS, DFS, and Merge Sort.
+## Local development setup
 
-## Features
+Follow these steps to run the project locally.
 
-- Interactive algorithm visualizations
-- Step-by-step execution playback
-- Code editor with syntax highlighting
-- Guided onboarding tours
-- Responsive design
+### 1) Prerequisites
 
-## Getting Started
+Make sure you have:
+
+- **Node.js** installed. The repository includes an `.nvmrc` file if you want to match the expected version with `nvm`.
+- **npm** available in your environment.
+
+### 2) Install dependencies
+
+From the repository root, install packages with:
+
+```bash
+npm install
+```
+
+### 3) Environment variables
+
+If the app requires local environment variables, create a `.env.local` file in the repository root.
+
+Example:
+
+```bash
+cp .env.example .env.local
+```
+
+If no `.env.example` file exists, create `.env.local` manually and add the required values there.
+
+> Note: Do not commit private secrets or machine-specific values.
+
+### 4) Run the development server
+
+Start the app in development mode with:
 
 ```bash
 npm run dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
+This starts the Next.js dev server. The project uses `--experimental-https` in the configured dev command, so the local server may run over HTTPS.
 
-## Available Visualizers
+### 5) Build the app
 
-- **BST** - Binary Search Tree visualization
-- **BFS** - Breadth-First Search traversal
-- **DFS** - Depth-First Search traversal
-- **Merge Sort** - Sorting algorithm visualization
+Create a production build with:
 
-Visit `/explore` to see all available visualizers.
+```bash
+npm run build
+```
+
+### 6) Run checks and tests
+
+Use the following commands to validate changes locally:
+
+```bash
+npm run lint
+npm run typecheck
+npm test
+```
+
+- `npm run lint` runs ESLint across the project.
+- `npm run typecheck` runs TypeScript type checking without emitting files.
+- `npm test` runs the Vitest test suite.
+
+## Common scripts
+
+The main scripts exposed by `package.json` are:
+
+- `npm run dev` — start the local development server
+- `npm run build` — build the app for production
+- `npm run start` — start the production server after building
+- `npm run lint` — run ESLint
+- `npm run typecheck` — run TypeScript checks
+- `npm test` — run tests with Vitest
+
+## Contributing
+
+When making changes, prefer small, focused updates and run the relevant checks before opening a pull request.
+
+## License
+
+This repository does not currently include a license file. Add one if needed before publishing or redistributing the project.
